@@ -115,47 +115,37 @@
       ]
      },
      {
-      "title": "For Creamy Garlic",
-      "text": "For the Creamy Garlic Sauce",
+      "title": "Garlic Sauce: Whisk",
+      "text": "In a small bowl, whisk together the mayonnaise, Greek yogurt, Dijon mustard, Worcestershire sauce, lemon juice, garlic, salt, and pepper. Refrigerate until ready to serve.",
       "uses": [
-       "1 tsp Worcestershire sauce",
-       "1 tsp Worcestershire sauce",
-       "1 clove garlic, grated"
-      ]
-     },
-     {
-      "title": "Whisk Together Mayonnaise",
-      "text": "In a small bowl, whisk together the mayonnaise, Greek yogurt, Dijon mustard, Worcestershire sauce, lemon juice, garlic, salt, and pepper.",
-      "uses": [
-       "Salt and pepper, to taste",
-       "2 bell peppers, thinly sliced",
        "¼ cup mayonnaise",
        "¼ cup plain Greek yogurt",
        "1 tsp Dijon mustard",
+       "1 tsp Worcestershire sauce",
        "1 tbsp lemon juice",
+       "1 clove garlic, grated",
        "Salt and black pepper, to taste"
       ]
      },
      {
-      "title": "Refrigerate",
-      "text": "Refrigerate until ready to serve."
-     },
-     {
-      "title": "Season Shaved Beef",
+      "title": "Sear the Beef",
       "text": "Season the shaved beef with salt and pepper and cook it in a skillet over medium-high heat until browned, then remove from the pan and set aside.",
       "uses": [
-       "1 lb shaved beef"
+       "1 lb shaved beef",
+       "Salt and pepper, to taste"
       ]
      },
      {
-      "title": "Add Bell Pepper",
+      "title": "Peppers & Onions",
       "text": "Add the bell pepper and onion to the pan and sauté until softened, then stir in the Worcestershire sauce.",
       "uses": [
-       "1 onion, sliced"
+       "2 bell peppers, thinly sliced",
+       "1 onion, sliced",
+       "1 tsp Worcestershire sauce"
       ]
      },
      {
-      "title": "Add Beef Back",
+      "title": "Melt the Provolone",
       "text": "Add the beef back to the pan and mix with the vegetables, then top with sliced provolone and let melt.",
       "uses": [
        "4-6 slices provolone cheese"
@@ -169,7 +159,7 @@
       ]
      }
     ],
-    "by": "rules",
+    "by": "claude",
     "src": "1v2d1xl",
     "steps": [
      {
@@ -217,17 +207,45 @@
       ]
      },
      {
-      "title": "Mix Panko Breadcrumbs",
-      "text": "Mix the panko breadcrumbs with the Parmesan and season with salt, pepper, oregano, and garlic",
+      "title": "Breading Station",
+      "text": "Mix the panko breadcrumbs with the Parmesan and season with salt, pepper, oregano, and garlic salt.",
       "uses": [
        "Salt, pepper, dried oregano, and garlic salt, to taste",
        "1 cup panko breadcrumbs",
-       "1/4 cup grated Parmesan",
+       "1/4 cup grated Parmesan"
+      ]
+     },
+     {
+      "title": "Bread the Chicken",
+      "text": "Dip each chicken breast in the eggs, then coat in the panko mixture.",
+      "uses": [
+       "2 eggs",
+       "2 chicken breasts, thinly sliced"
+      ]
+     },
+     {
+      "title": "Fry the Chicken",
+      "text": "Fry the chicken in olive oil until golden and cooked through, then remove from the pan.",
+      "uses": [
+       "1/4 cup olive oil, for frying"
+      ]
+     },
+     {
+      "title": "Sauté the Garlic",
+      "text": "In the same pan, sauté the garlic.",
+      "uses": [
        "2 cloves garlic, minced"
+      ]
+     },
+     {
+      "title": "Melt the Provolone",
+      "text": "Return the chicken to the skillet, top each piece with provolone, cover and let the cheese melt. Serve immediately.",
+      "uses": [
+       "4 slices provolone cheese"
       ]
      }
     ],
-    "by": "rules",
+    "by": "claude",
     "src": "k4s0wz",
     "steps": [
      {
@@ -293,12 +311,9 @@
       ]
      },
      {
-      "title": "Blueberry Compote: Add Blueberries",
+      "title": "Compote: Combine",
       "text": "Add the blueberries, maple syrup, lemon juice, lemon zest, and water to a small saucepan over medium heat.",
       "uses": [
-       "1 tbsp maple syrup",
-       "2 tbsp lemon juice",
-       "Zest of 1 lemon",
        "1 1/2 cups blueberries",
        "1 tbsp maple syrup",
        "1 tbsp lemon juice",
@@ -307,16 +322,13 @@
       ]
      },
      {
-      "title": "Blueberry Compote: Bring",
-      "text": "Bring to a gentle simmer and cook for 8–10 minutes, stirring occasionally, until the blueberries begin to burst and the sauce thickens.",
-      "timer": 480
+      "title": "Compote: Simmer",
+      "text": "Bring to a gentle simmer and cook for 8–10 minutes, stirring occasionally, until the blueberries begin to burst and the sauce thickens. Remove from heat and set aside.",
+      "timer": 480,
+      "while": "While this simmers, whisk the dry ingredients and blend the wet ingredients for the pancakes."
      },
      {
-      "title": "Blueberry Compote: Remove",
-      "text": "Remove from heat and set aside."
-     },
-     {
-      "title": "Pancakes: Whisk Together",
+      "title": "Pancakes: Dry Mix",
       "text": "In a large bowl, whisk together the all-purpose flour, oat flour, baking powder, and salt.",
       "uses": [
        "3/4 cup all-purpose flour",
@@ -326,34 +338,40 @@
       ]
      },
      {
-      "title": "Pancakes: Combine Cottage",
+      "title": "Pancakes: Blend Wet",
       "text": "In a blender, combine the cottage cheese, Greek yogurt, eggs, milk, maple syrup, lemon juice, lemon zest, vanilla extract, and melted butter. Blend until smooth.",
       "uses": [
        "3/4 cup 2% cottage cheese",
        "1/2 cup nonfat Greek yogurt",
        "2 eggs",
        "1/4 cup milk, plus more as needed",
+       "1 tbsp maple syrup",
+       "2 tbsp lemon juice",
+       "Zest of 1 lemon",
        "1 tsp vanilla extract",
        "1 tbsp melted butter"
       ]
      },
      {
-      "title": "Pancakes: Pour Wet",
+      "title": "Pancakes: Fold",
       "text": "Pour the wet ingredients into the dry ingredients and gently fold until just combined. Be careful not to overmix."
      },
      {
-      "title": "Pancakes: Let Batter",
+      "title": "Batter: Rest",
       "text": "Let the batter rest for 5 minutes. If the batter is too thick, add additional milk 1 tbsp at a time.",
-      "timer": 300
+      "timer": 300,
+      "while": "While the batter rests, heat a skillet over medium-low heat.",
+      "uses": [
+       "Additional milk, 1 tbsp at a time, if needed"
+      ]
      },
      {
-      "title": "Pancakes: Heat Skillet",
-      "text": "Heat a skillet over medium-low heat and lightly grease with butter."
-     },
-     {
-      "title": "Pancakes: Pour of",
-      "text": "Pour 1/4 cup of batter onto the skillet for each pancake. Cook for 2–3 minutes, or until bubbles form and the edges begin to set.",
-      "timer": 120
+      "title": "Pancakes: Cook",
+      "text": "Heat a skillet over medium-low heat and lightly grease with butter. Pour 1/4 cup of batter onto the skillet for each pancake and cook for 2–3 minutes, or until bubbles form and the edges begin to set.",
+      "timer": 120,
+      "uses": [
+       "Butter, for greasing"
+      ]
      },
      {
       "title": "Pancakes: Flip",
@@ -361,11 +379,11 @@
       "timer": 60
      },
      {
-      "title": "Pancakes: Serve Warm",
+      "title": "Serve",
       "text": "Serve warm with the homemade blueberry compote."
      }
     ],
-    "by": "rules",
+    "by": "claude",
     "src": "b052q9",
     "steps": [
      {
@@ -435,45 +453,35 @@
        "1/2 bottle of dry red wine (Cabernet Sauvignon or Pinot Noir)",
        "2 cups of beef broth",
        "3 sprigs of fresh rosemary",
-       "4 sprigs of fresh thyme",
-       "§Garlic Mashed Potatoes",
-       "Reserved garlic from the braise",
-       "1/2 cup of half and half or heavy cream",
-       "Salt and pepper, to taste"
+       "4 sprigs of fresh thyme"
       ]
      },
      {
-      "title": "Braised Short Ribs: Preheat Oven",
-      "text": "Preheat oven to 350°F."
-     },
-     {
-      "title": "Braised Short Ribs: Pat Short",
-      "text": "Pat the short ribs dry, trim any excess fat, and season all sides with salt, pepper, garlic salt, and paprika.",
+      "title": "Season the Ribs",
+      "text": "Preheat oven to 350°F. Pat the short ribs dry, trim any excess fat, and season all sides with salt, pepper, garlic salt, and paprika.",
       "uses": [
        "2 lbs of boneless short ribs",
-       "Salt, pepper, garlic salt, and paprika, to taste",
-       "1 bulb of garlic, halved crosswise",
-       "Reserved garlic from the braise",
-       "Salt and pepper, to taste"
+       "Salt, pepper, garlic salt, and paprika, to taste"
       ]
      },
      {
-      "title": "Braised Short Ribs: Heat Large",
+      "title": "Sear the Ribs",
       "text": "Heat a large Dutch oven over medium-high heat and sear the short ribs for 2–3 minutes per side. Remove and set aside.",
       "timer": 120
      },
      {
-      "title": "Braised Short Ribs: Add Carrots",
+      "title": "Sauté the Vegetables",
       "text": "Add the carrots, onion, celery, and garlic bulb to the same pot and sauté for 5–7 minutes.",
       "timer": 300,
       "uses": [
        "2 carrots, chopped",
        "1 yellow onion, chopped",
-       "2 celery stalks, chopped"
+       "2 celery stalks, chopped",
+       "1 bulb of garlic, halved crosswise"
       ]
      },
      {
-      "title": "Braised Short Ribs: Pour",
+      "title": "Deglaze & Simmer",
       "text": "Pour in the balsamic vinegar and red wine, scraping up any browned bits from the bottom of the pot. Let simmer for 3–5 minutes.",
       "timer": 180,
       "uses": [
@@ -482,18 +490,15 @@
       ]
      },
      {
-      "title": "Braised Short Ribs: Add Rosemary",
-      "text": "Add the rosemary, thyme, and short ribs back to the pot. Pour in enough beef broth to cover the bottom half of the short ribs.",
+      "title": "Braise",
+      "text": "Add the rosemary, thyme, and short ribs back to the pot. Pour in enough beef broth to cover the bottom half of the short ribs, then cover and transfer to the oven for 2–3 hours, or until fork-tender.",
+      "timer": 7200,
+      "while": "Begin preparing the potatoes about 30 minutes before the short ribs are finished.",
       "uses": [
        "2 cups of beef broth",
        "3 sprigs of fresh rosemary",
        "4 sprigs of fresh thyme"
       ]
-     },
-     {
-      "title": "Braised Short Ribs: Cover",
-      "text": "Cover and transfer to the oven for 2–3 hours, or until fork-tender.",
-      "timer": 7200
      },
      {
       "title": "Gather Ingredients",
@@ -504,57 +509,52 @@
        "2 tbsp of butter",
        "§Garlic Mashed Potatoes",
        "2 lbs of Yukon Gold potatoes, peeled and sliced",
+       "Reserved garlic from the braise",
+       "1/2 cup of half and half or heavy cream",
        "2 tbsp of butter",
+       "Salt and pepper, to taste",
        "§For Serving",
        "2 cups of steamed broccoli"
       ]
      },
      {
-      "title": "Braised Short Ribs: Remove Short",
-      "text": "Remove the short ribs and strain out the vegetables and herbs, reserving the garlic bulb for the mashed potatoes.",
+      "title": "Strain & Simmer",
+      "text": "Remove the short ribs and strain out the vegetables and herbs, reserving the garlic bulb for the mashed potatoes. Skim off any excess fat and simmer the sauce until it lightly coats the back of a spoon."
+     },
+     {
+      "title": "Finish the Sauce",
+      "text": "Remove from heat and whisk in the butter. Return the short ribs to the pot and spoon the sauce over them.",
+      "uses": [
+       "2 tbsp of butter"
+      ]
+     },
+     {
+      "title": "Potatoes: Boil",
+      "text": "Place the potatoes in a pot of cold, salted water. Bring to a boil and cook for 15–20 minutes, or until fork-tender.",
+      "timer": 900,
       "uses": [
        "2 lbs of Yukon Gold potatoes, peeled and sliced"
       ]
      },
      {
-      "title": "Braised Short Ribs: Skim Off",
-      "text": "Skim off any excess fat and simmer the sauce until it lightly coats the back of a spoon."
-     },
-     {
-      "title": "Braised Short Ribs: Remove",
-      "text": "Remove from heat and whisk in the butter. Return the short ribs to the pot and spoon the sauce over them.",
+      "title": "Potatoes: Mash",
+      "text": "Drain and return the potatoes to the warm pot to allow any excess moisture to evaporate. Squeeze in the reserved garlic cloves, add the warmed half and half and butter, and mash until smooth and creamy, then season with salt and pepper to taste.",
       "uses": [
+       "Reserved garlic from the braise",
+       "1/2 cup of half and half or heavy cream",
        "2 tbsp of butter",
-       "2 tbsp of butter"
+       "Salt and pepper, to taste"
       ]
      },
      {
-      "title": "Garlic Mashed Potatoes: Begin Preparing",
-      "text": "Begin preparing the potatoes about 30 minutes before the short ribs are finished.",
-      "timer": 1800
-     },
-     {
-      "title": "Garlic Mashed Potatoes: Place Potatoes",
-      "text": "Place the potatoes in a pot of cold, salted water. Bring to a boil and cook for 15–20 minutes, or until fork-tender.",
-      "timer": 900
-     },
-     {
-      "title": "Garlic Mashed Potatoes: Drain",
-      "text": "Drain and return the potatoes to the warm pot to allow any excess moisture to evaporate."
-     },
-     {
-      "title": "Garlic Mashed Potatoes: Squeeze",
-      "text": "Squeeze in the reserved garlic cloves, add the warmed half and half and butter, and mash until smooth and creamy. Season with salt and pepper to taste."
-     },
-     {
-      "title": "Garlic Mashed Potatoes: Serve Ribs",
+      "title": "Serve",
       "text": "Serve the ribs and sauce over the mashed potatoes with steamed broccolini.",
       "uses": [
        "2 cups of steamed broccoli"
       ]
      }
     ],
-    "by": "rules",
+    "by": "claude",
     "src": "gmw756",
     "steps": [
      {
@@ -854,108 +854,92 @@
        "4 cloves garlic, minced (or 1 onion, chopped)",
        "2 (28 oz) cans San Marzano whole peeled tomatoes, blended",
        "Salt, to taste",
-       "1 Parmesan rind (optional)",
-       "1 lb ground beef",
-       "1 slice white bread, torn",
-       "1 tsp dried oregano"
+       "1 Parmesan rind (optional)"
       ]
      },
      {
-      "title": "Homemade Marinara: Blend Canned",
-      "text": "Blend the canned tomatoes until smooth.",
-      "uses": [
-       "2 (28 oz) cans San Marzano whole peeled tomatoes, blended"
-      ]
-     },
-     {
-      "title": "Homemade Marinara: Heat Olive",
-      "text": "Heat the olive oil in a Dutch oven over medium heat and sauté the garlic or onion until softened and fragrant.",
+      "title": "Start the Sauce",
+      "text": "Heat the olive oil in a Dutch oven and add the garlic (or onion), then stir in the blended tomatoes, a pinch of salt, and the Parmesan rind, if using.",
       "uses": [
        "1/4 cup olive oil",
-       "4 cloves garlic, minced (or 1 onion, chopped)"
-      ]
-     },
-     {
-      "title": "Homemade Marinara: Stir",
-      "text": "Stir in the blended tomatoes, a pinch of salt, and the Parmesan rind, if using.",
-      "uses": [
+       "4 cloves garlic, minced (or 1 onion, chopped)",
+       "2 (28 oz) cans San Marzano whole peeled tomatoes, blended",
        "Salt, to taste",
        "1 Parmesan rind"
       ]
      },
      {
-      "title": "Homemade Marinara: Reduce",
-      "text": "Reduce to low heat and gently simmer for 3–4 hours, stirring every 15–30 minutes. Adjust the salt toward the end of cooking and add fresh basil. Add water if the sauce gets too thick.",
-      "timer": 10800
+      "title": "Simmer",
+      "text": "Simmer for 3-4 hours, stirring every 15-30 minutes and adding more salt toward the end.",
+      "timer": 10800,
+      "while": "While the sauce simmers, make the chicken (next steps)."
      },
      {
       "title": "Gather Ingredients",
       "gather": true,
       "text": "While you wait, get these out for the next part",
       "uses": [
+       "1 lb ground beef",
+       "1 slice white bread, torn",
        "1 egg",
        "1 tsp garlic powder",
        "1 tsp onion powder",
+       "1 tsp dried oregano",
        "Salt and pepper, to taste",
        "12 oz pasta"
       ]
      },
      {
-      "title": "Homemade Marinara: Remove Parmesan",
-      "text": "Remove the Parmesan rind before serving."
-     },
-     {
-      "title": "Chicken: Preheat Oven",
-      "text": "Preheat oven to 425°F."
-     },
-     {
-      "title": "Chicken: Slice Chicken",
-      "text": "Slice each chicken breast in half horizontally to create 4 cutlets. Pound to an even thickness and season with salt and pepper.",
+      "title": "Chicken: Prep",
+      "text": "Preheat oven to 425°F. Slice each chicken breast in half horizontally to create 4 cutlets, pound to an even thickness, and season with salt and pepper.",
       "uses": [
        "Salt and pepper, to taste"
       ]
      },
      {
-      "title": "Chicken: Whisk Eggs",
-      "text": "Whisk the eggs in a shallow bowl. In a separate bowl, combine the panko, parmesan, garlic powder, Italian seasoning, and paprika.",
+      "title": "Chicken: Bread",
+      "text": "Whisk the eggs in a shallow bowl. In a separate bowl, combine the panko, parmesan, garlic powder, Italian seasoning, and paprika, then dip each chicken cutlet into the eggs, followed by the seasoned panko mixture, pressing gently to coat.",
       "uses": [
+       "1 lb ground beef",
+       "1 slice white bread, torn",
        "1 egg",
        "1 tsp garlic powder",
-       "1 tsp onion powder"
+       "1 tsp onion powder",
+       "1 tsp dried oregano"
       ]
      },
      {
-      "title": "Chicken: Dip Chicken",
-      "text": "Dip each chicken cutlet into the eggs, followed by the seasoned panko mixture, pressing gently to coat."
-     },
-     {
-      "title": "Chicken: Heat Olive",
+      "title": "Chicken: Fry",
       "text": "Heat the olive oil in a large skillet over medium heat and fry the chicken for 3–4 minutes per side, until golden and crispy.",
-      "timer": 180
+      "timer": 180,
+      "uses": [
+       "1/4 cup olive oil"
+      ]
      },
      {
-      "title": "Chicken: Transfer Chicken",
-      "text": "Transfer the chicken to a baking dish and top each cutlet with homemade marinara, mozzarella, and parmesan."
+      "title": "Chicken: Top & Bake",
+      "text": "Transfer the chicken to a baking dish and top each cutlet with homemade marinara, mozzarella, and parmesan. Bake for 8–12 minutes, or until the cheese has melted and the chicken reaches an internal temperature of 165°F.",
+      "timer": 480,
+      "while": "While the chicken bakes, cook the pasta."
      },
      {
-      "title": "Chicken: Bake",
-      "text": "Bake for 8–12 minutes, or until the cheese has melted and the chicken reaches an internal temperature of 165°F.",
-      "timer": 480
+      "title": "Cook the Pasta",
+      "text": "Cook the pasta in salted boiling water according to package directions, then drain.",
+      "uses": [
+       "12 oz pasta"
+      ]
      },
      {
-      "title": "Chicken: Broil",
+      "title": "Broil",
       "text": "Broil for 1–2 minutes for a golden finish.",
       "timer": 60
      },
      {
-      "title": "Chicken: Top",
-      "text": "Top with fresh basil and serve with your favorite pasta and extra homemade marinara.",
-      "uses": [
-       "12 oz pasta"
-      ]
+      "title": "Serve",
+      "text": "Remove the Parmesan rind from the sauce. Top the chicken with fresh basil and serve with your favorite pasta and extra homemade marinara."
      }
     ],
-    "by": "rules",
+    "by": "claude",
     "src": "1t71t66",
     "steps": [
      {
