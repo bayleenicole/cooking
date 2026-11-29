@@ -247,6 +247,10 @@
   .dlg .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
   .dlg .err{color:var(--berry);font-size:13px;min-height:18px}
 
+  .vidrow{display:flex;gap:8px;align-items:center;margin-top:4px}
+  .vidrow input{flex:1;min-width:0;margin-top:0!important}
+  .vidbtns{display:flex;gap:6px;flex:none}
+  .vidbtn{text-decoration:none;font-size:13.5px;color:inherit}
   .newwrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:calc(100vh - 57px)}
   .drcol{border-right:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:8px}
   .drcol>.primary{width:100%}
@@ -1392,7 +1396,7 @@ let showArchived=false, tab="pick";
 const savePending=()=>LS.set("rb-edits-pending",pending);
 
 function overrideFor(ck){ return (ck in pending) ? pending[ck] : (remote[ck]||null); }
-const RECIPE_FIELDS=["t","p","k","s","i","st","sg"];
+const RECIPE_FIELDS=["t","p","k","s","i","st","sg","u"];
 function applyEdits(){
   for(const r of RECIPES){
     const b=BASE[r.ck], o=overrideFor(r.ck)||{};
@@ -1510,7 +1514,10 @@ function effective(ck){                     // the recipe as it is with pending/
 }
 function pubEntryFor(ck,o,existing){
   const isNew=BASE[ck]&&BASE[ck].n, have=existing&&existing.cook;
-  if(!isNew) return o&&o.cook?{cook:o.cook}:null;            // original recipes: built page + edit cards
+  if(!isNew){                                               // original recipes: built page + edit cards / video
+    const e={}; if(o&&o.cook) e.cook=o.cook; if(o&&"u" in o) e.video=o.u;
+    return Object.keys(e).length?e:null;
+  }
   const eff=effective(ck), meta=cookMeta(eff);
   let c;
   if(o&&o.cook&&o.cook.slides) c=o.cook;
@@ -1768,6 +1775,8 @@ function renderEdit(){
         <label class="fld">Cook (min)<input data-f="k" inputmode="numeric" value="${r.k==null?"":r.k}"></label>`}
         <label class="fld">Serves<input data-f="s" value="${esc(String(r.s==null?"":r.s))}"></label>
       </div>
+      <div class="fld vid"><label for="u-${esc(r.ck)}">TikTok video <small>the “▶ Watch me make it” link on the Start Cooking page · leave empty for no link</small></label>
+        <div class="vidrow"><input id="u-${esc(r.ck)}" data-f="u" inputmode="url" value="${esc(r.u||"").replace(/"/g,"&quot;")}" placeholder="No video: the link is hidden"><span class="vidbtns" data-vidbtns></span></div></div>
       <label class="fld">Ingredients <small>one per line · a line ending in “:” starts a section, e.g. <i>For the dressing:</i></small>
         <textarea data-f="i" rows="${Math.min(18,(r.i||[]).length+1)}">${esc(ingText(r))}</textarea></label>
       <label class="fld">Instructions <small>a blank line between steps · for a recipe in parts, put <i>For the dressing:</i> on its own line before that part’s steps</small>
@@ -1789,6 +1798,9 @@ function paintEd(sec){
   st.textContent=dirty?"Not published yet":(o&&Object.keys(o).some(k=>k!=="archived")?"Edited · published":"");
   st.className="ed-state"+(dirty?" dirty":"");
   sec.querySelector("[data-revert]").hidden=!(o&&Object.keys(o).some(k=>k!=="archived"));
+  const vb=sec.querySelector("[data-vidbtns]"), b0=BASE[r.ck]||{};
+  vb.innerHTML=(r.u?`<a class="ghost vidbtn" href="${esc(r.u).replace(/"/g,"&quot;")}" target="_blank" rel="noopener">Open</a><button class="ghost vidbtn" data-clearvid>Remove</button>`:"")
+    +(b0.u&&(r.u||"")!==b0.u?`<button class="ghost vidbtn" data-origvid>Original video</button>`:"");
   const changedIng=o&&"i" in o;
   sec.querySelector("[data-macros]").textContent=changedIng&&r.f!=null
     ?`Fat ${r.f} | Carbs ${r.cb} | Protein ${r.pr} was worked out from the original ingredients. Ask Claude to recalculate if the amounts changed a lot.`:"";
@@ -1808,10 +1820,14 @@ function collect(sec){
   for(const f of ["p","k"]){ const x=v(f); if(x===null) continue; const n=x.trim()===""?null:Math.round(+x);
     if(!Number.isNaN(n)&&n!==(b[f]==null?null:b[f])) o[f]=n; }
   const s=v("s").trim(); if(s!==String(b.s==null?"":b.s)) o.s=s;
+  const u=(v("u")||"").trim(), badU=!!u&&!/^https?:\/\/\S+$/i.test(u);
+  if(badU){ if("u" in cur) o.u=cur.u; }
+  else if(u!==(b.u||"")) o.u=u;
   const ing=v("i"), steps=v("st");
   let ingChanged=ing.replace(/\s+$/,"")!==ingText(b), stChanged=steps.replace(/\s+$/,"")!==stepsText(b);
   const empty=!ing.trim()||!parseSteps(steps).st.length;
-  sec.querySelector("[data-warn]").textContent=empty?"A recipe needs at least one ingredient and one step, so these boxes aren’t saved until they have one.":"";
+  sec.querySelector("[data-warn]").textContent=empty?"A recipe needs at least one ingredient and one step, so these boxes aren’t saved until they have one."
+    :badU?"The video link needs to be a full web address starting with https://, like https://www.tiktok.com/@bayleennicole/video/…":"";
   if(empty){                       // keep whatever was saved before for ingredients and steps
     ingChanged=stChanged=false;
     for(const f of ["i","st","sg","cook"]) if(f in cur) o[f]=cur[f];
@@ -1905,6 +1921,14 @@ document.getElementById("showArch").addEventListener("change",e=>{showArchived=e
 document.getElementById("editView").addEventListener("input",onEdInput);
 if(typeof window!=="undefined") window.addEventListener("beforeunload",flushEdits);   // closing the tab mid-typing still saves
 document.getElementById("edList").addEventListener("click",e=>{
+  const vbtn=e.target.closest("[data-clearvid],[data-origvid]");
+  if(vbtn){
+    const sec=vbtn.closest(".ed"), inp=sec.querySelector('[data-f="u"]');
+    inp.value=vbtn.hasAttribute("data-clearvid")?"":(BASE[sec.dataset.ck].u||"");
+    clearTimeout(edTimers.get(sec)); saveEd(sec);
+    toast(inp.value?"Original video back":"Video link removed");
+    return;
+  }
   const b=e.target.closest("[data-revert]"); if(!b) return;
   const sec=b.closest(".ed"), ck=sec.dataset.ck, cur=overrideFor(ck)||{};
   const keep={}; if(cur.archived) keep.archived=true;

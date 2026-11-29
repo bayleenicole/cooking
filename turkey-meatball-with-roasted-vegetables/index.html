@@ -235,6 +235,7 @@ renderIntro();
    cards the planner rebuilt from the new steps. Only before cooking starts. */
 fetch("../data/edits.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
   const o=d&&d.recipes&&d.recipes[R.slug], c=o&&o.cook;
+  if(o&&"video" in o){ R.video=o.video||""; const w=$("watch"); if(R.video){ w.href=R.video; w.hidden=false; } else w.hidden=true; }
   if(!c||cur!==-1) return;
   if(c.title){ R.title=c.title; $("ttl").textContent=c.title; document.title=c.title; }
   if(c.ingredients) R.ingredients=c.ingredients;
