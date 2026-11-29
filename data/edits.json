@@ -967,7 +967,78 @@
      }
     ]
    }
+  },
+  "healthy-almond-flour-brownies": {
+   "cook": {
+    "title": "S'mores Stuffed Dates",
+    "ingredients": [
+     "10 Medjool dates, pitted",
+     "10 Simple Mills Cinnamon Sweet Thins",
+     "1/4 cup of marshmallow fluff",
+     "1/2 cup of dark chocolate chips"
+    ],
+    "slides": [
+     {
+      "title": "Gather Ingredients",
+      "gather": true,
+      "text": "Get everything out before you start",
+      "uses": [
+       "10 Medjool dates, pitted",
+       "10 Simple Mills Cinnamon Sweet Thins",
+       "1/4 cup of marshmallow fluff",
+       "1/2 cup of dark chocolate chips"
+      ]
+     },
+     {
+      "title": "Slice Date Lengthwise",
+      "text": "Slice each date lengthwise and remove the pit, keeping the date intact."
+     },
+     {
+      "title": "Fill Date",
+      "text": "Fill each date with marshmallow fluff and a cinnamon Sweet Thin",
+      "uses": [
+       "10 Simple Mills Cinnamon Sweet Thins",
+       "1/4 cup of marshmallow fluff"
+      ]
+     },
+     {
+      "title": "Melt Dark Chocolate",
+      "text": "Melt the dark chocolate in the microwave with a tiny bit of coconut oil in 30-second increments, stirring in between until smooth.",
+      "uses": [
+       "1/2 cup of dark chocolate chips"
+      ]
+     },
+     {
+      "title": "Dip Stuffed Date",
+      "text": "Dip each stuffed date into the melted chocolate and place on a parchment-lined plate."
+     },
+     {
+      "title": "Refrigerate",
+      "text": "Refrigerate for 20 minutes, or until the chocolate has hardened.",
+      "timer": 1200
+     },
+     {
+      "title": "Store",
+      "text": "Store in an airtight container in the refrigerator."
+     }
+    ],
+    "by": "rules",
+    "src": "1sc0zmb",
+    "steps": [
+     {
+      "part": null,
+      "steps": [
+       "Slice each date lengthwise and remove the pit, keeping the date intact.",
+       "Fill each date with marshmallow fluff and a cinnamon Sweet Thin",
+       "Melt the dark chocolate in the microwave with a tiny bit of coconut oil in 30-second increments, stirring in between until smooth.",
+       "Dip each stuffed date into the melted chocolate and place on a parchment-lined plate.",
+       "Refrigerate for 20 minutes, or until the chocolate has hardened.",
+       "Store in an airtight container in the refrigerator."
+      ]
+     }
+    ]
+   }
   }
  },
- "updated": "2026-11-29T19:38:36.929Z"
+ "updated": "2026-11-29T19:42:43.564Z"
 }
