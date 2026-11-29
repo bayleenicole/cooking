@@ -1192,8 +1192,8 @@ function weekHTML(){
       r.sg.forEach(grp=>{
         parts.push(`<p><strong>${esc(grp.l)}</strong></p>`);
         parts.push(ol(grp.s));
-        tip(grp.l);
       });
+      tip();                          // one tip, after the last part
     } else {
       parts.push(ol(r.st));
       tip();
@@ -1396,6 +1396,13 @@ let showArchived=false, tab="pick";
 const savePending=()=>LS.set("rb-edits-pending",pending);
 
 function overrideFor(ck){ return (ck in pending) ? pending[ck] : (remote[ck]||null); }
+/* one tip per recipe. Older edits could hold one per part: those are joined, in order */
+function oneTip(t){
+  if(!t) return null;
+  const v=t[""]!=null?[t[""]]:Object.values(t);
+  const txt=v.map(x=>String(x||"").trim()).filter(Boolean).join("\n\n");
+  return txt?{"":txt}:null;
+}
 const RECIPE_FIELDS=["t","p","k","s","i","st","sg","u"];
 function applyEdits(){
   for(const r of RECIPES){
@@ -1404,7 +1411,7 @@ function applyEdits(){
       if(f in o){ if(o[f]===null) delete r[f]; else r[f]=clone(o[f]); }
       else if(f in b) r[f]=clone(b[f]); else delete r[f];
     }
-    r.tip=o.tip||null; r.archived=!!o.archived;
+    r.tip=oneTip(o.tip); r.archived=!!o.archived;
     r.edited=RECIPE_FIELDS.some(f=>f in o);
   }
 }
@@ -1751,7 +1758,7 @@ function parseSteps(text){
   const named=groups.filter(x=>x.l&&x.s.length);
   return {st:flat,sg:named.length>1&&named.length===groups.filter(x=>x.s.length).length?named.map(x=>({l:x.l,s:x.s})):null};
 }
-const tipKeys=r=>(r.sg&&r.sg.length>1)?r.sg.map(g=>g.l):[""];
+const tipKeys=r=>[""];          // one tip per recipe, even a recipe in parts
 function weekRecipes(){ const rs=[]; for(const [cat] of PLAN) week.filter(i=>byId(i).c===cat).forEach(i=>rs.push(byId(i))); return rs; }
 
 function renderEdit(){
@@ -2257,7 +2264,7 @@ async function approve(d){
   const have=RECIPES.findIndex(x=>x.ck===ck);
   if(have>-1) RECIPES[have]=clone(rec); else RECIPES.push(clone(rec));
   BASE[ck]=clone(rec);
-  if(rv.tip){ const o=clone(overrideFor(ck)||{}); o.tip=rec.sg?{[rec.sg[0].l]:rv.tip}:{"":rv.tip}; setOverride(ck,o); }
+  if(rv.tip){ const o=clone(overrideFor(ck)||{}); o.tip={"":rv.tip}; setOverride(ck,o); }
   applyEdits(); render();
   // 3. Start Cooking cards + page (public). Pushing edits.json also starts Claude's card writer
   await ghUpdate(PUB,EDITS_PATH,data=>{
