@@ -990,26 +990,30 @@
       ]
      },
      {
-      "title": "Slice Date Lengthwise",
-      "text": "Slice each date lengthwise and remove the pit, keeping the date intact."
+      "title": "Slice the Dates",
+      "text": "Slice each date lengthwise and remove the pit, keeping the date intact.",
+      "uses": [
+       "10 Medjool dates, pitted"
+      ]
      },
      {
-      "title": "Fill Date",
-      "text": "Fill each date with marshmallow fluff and a cinnamon Sweet Thin",
+      "title": "Fill the Dates",
+      "text": "Fill each date with marshmallow fluff and a cinnamon Sweet Thin.",
       "uses": [
        "10 Simple Mills Cinnamon Sweet Thins",
        "1/4 cup of marshmallow fluff"
       ]
      },
      {
-      "title": "Melt Dark Chocolate",
+      "title": "Melt the Chocolate",
       "text": "Melt the dark chocolate in the microwave with a tiny bit of coconut oil in 30-second increments, stirring in between until smooth.",
       "uses": [
-       "1/2 cup of dark chocolate chips"
+       "1/2 cup of dark chocolate chips",
+       "tiny bit of coconut oil"
       ]
      },
      {
-      "title": "Dip Stuffed Date",
+      "title": "Dip the Dates",
       "text": "Dip each stuffed date into the melted chocolate and place on a parchment-lined plate."
      },
      {
@@ -1022,7 +1026,7 @@
       "text": "Store in an airtight container in the refrigerator."
      }
     ],
-    "by": "rules",
+    "by": "claude",
     "src": "1sc0zmb",
     "steps": [
      {
