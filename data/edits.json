@@ -1054,7 +1054,82 @@
      }
     ]
    }
+  },
+  "high-protein-eggnog-shake": {
+   "cook": {
+    "title": "High-Protein Eggnog Shake",
+    "ingredients": [
+     "4 Biscoff cookies, divided",
+     "1 scoop eggnog protein powder",
+     "2 tbsp eggnog creamer (Nut Pods)",
+     "1 cup unsweetened almond milk",
+     "1/4 cup cottage cheese",
+     "1/2 tbsp gingerbread cookie almond butter",
+     "1 cup ice"
+    ],
+    "slides": [
+     {
+      "title": "Gather Ingredients",
+      "gather": true,
+      "text": "Get everything out before you start",
+      "uses": [
+       "4 Biscoff cookies, divided",
+       "1 scoop eggnog protein powder",
+       "2 tbsp eggnog creamer (Nut Pods)",
+       "1 cup unsweetened almond milk",
+       "1/4 cup cottage cheese",
+       "1/2 tbsp gingerbread cookie almond butter",
+       "1 cup ice"
+      ]
+     },
+     {
+      "title": "Add of Biscoff",
+      "text": "Add 2 of the Biscoff cookies, protein powder, eggnog creamer, almond milk, cottage cheese, almond butter, and ice to a blender.",
+      "uses": [
+       "4 Biscoff cookies, divided",
+       "1 scoop eggnog protein powder",
+       "2 tbsp eggnog creamer (Nut Pods)",
+       "1 cup unsweetened almond milk",
+       "1/4 cup cottage cheese",
+       "1/2 tbsp gingerbread cookie almond butter",
+       "1 cup ice"
+      ]
+     },
+     {
+      "title": "Blend",
+      "text": "Blend until smooth."
+     },
+     {
+      "title": "Pour",
+      "text": "Pour into a glass and top with two whole Biscoff cookies."
+     },
+     {
+      "title": "Serve Immediately",
+      "text": "Serve immediately."
+     }
+    ],
+    "by": "rules",
+    "src": "eoquoo",
+    "steps": [
+     {
+      "part": null,
+      "steps": [
+       "Add 2 of the Biscoff cookies, protein powder, eggnog creamer, almond milk, cottage cheese, almond butter, and ice to a blender.",
+       "Blend until smooth.",
+       "Pour into a glass and top with two whole Biscoff cookies.",
+       "Serve immediately."
+      ]
+     }
+    ],
+    "category": "Dessert",
+    "description": "A creamy, protein-packed eggnog milkshake with Biscoff cookies and gingerbread almond butter",
+    "serves": 1,
+    "prep": 5,
+    "cook": 2,
+    "video": "Serves: 1  ·  Fat 18 | Carbs 29 | Protein 33",
+    "slug": "high-protein-eggnog-shake"
+   }
   }
  },
- "updated": "2026-11-30T03:04:16.140558Z"
+ "updated": "2026-11-30T15:24:37.300Z"
 }
