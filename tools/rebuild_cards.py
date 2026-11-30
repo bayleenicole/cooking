@@ -18,7 +18,7 @@ MODEL = os.environ.get("CARD_MODEL", "").strip() or "claude-sonnet-5-5"
 
 RULES = """You write the step cards for a recipe's "Start Cooking" page: a phone slideshow someone follows while cooking.
 Write them exactly in the style of the examples. Rules:
-- One action in one place per card; merge small steps that happen together. Usually 3-6 cards, never more than 10.
+- One action in one place per card; merge small steps that happen together. Usually 3-6 cards; a long recipe in several parts can need up to 14, never more.
 - Every wait (bake, simmer, rest, chill, rise, marinate) gets its own card with timer_seconds = the low end of the stated time (40-50 minutes -> 2400). Only add a timer when the recipe states a time of a minute or more. Never invent a time.
 - When something can be done during a wait, add a short "while" note to that waiting card (e.g. "While this bakes, make the dressing") and order the cards that way.
 - If the recipe uses the oven, a card must say to preheat it (in the first card, or while dough rises).
@@ -98,7 +98,18 @@ def old_cards(slug):
 
 
 def ask_claude(prompt):
-    body = json.dumps({"model": MODEL, "max_tokens": 4000, "system": RULES,
+    """Ask once more if the reply came back empty or cut off."""
+    try:
+        return ask_once(prompt)
+    except RuntimeError as e:
+        if str(e).startswith("API"):
+            raise
+        print(f"   ({e}; asking again)")
+        return ask_once(prompt + "\n\nKeep each card's text short. Call save_cards with all the cards.")
+
+
+def ask_once(prompt):
+    body = json.dumps({"model": MODEL, "max_tokens": 16000, "system": RULES,
                        "tools": [TOOL], "tool_choice": {"type": "auto"},
                        "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
@@ -108,14 +119,21 @@ def ask_claude(prompt):
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 res = json.load(r)
+            if res.get("stop_reason") == "max_tokens":
+                raise RuntimeError("reply was cut off")
             for block in res.get("content", []):
-                if block.get("type") == "tool_use":
+                if block.get("type") == "tool_use" and isinstance(block.get("input", {}).get("cards"), list):
                     return block["input"]["cards"]
             text = "".join(b.get("text", "") for b in res.get("content", []))
             m = re.search(r"\{[\s\S]*\}|\[[\s\S]*\]", text)      # answered in plain JSON instead
             if m:
-                got = json.loads(m.group(0))
-                return got["cards"] if isinstance(got, dict) else got
+                try:
+                    got = json.loads(m.group(0))
+                    got = got.get("cards") if isinstance(got, dict) else got
+                    if isinstance(got, list) and got:
+                        return got
+                except ValueError:
+                    pass
             raise RuntimeError("no cards in reply")
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
@@ -142,7 +160,7 @@ def check(cards, ings):
             problems.append(f"Card '{c.get('title')}' has no text")
         if len(c.get("title", "").split()) > 6:
             problems.append(f"Title too long: {c.get('title')}")
-    if not 1 <= len(cards) <= 12:
+    if not 1 <= len(cards) <= 16:
         problems.append(f"{len(cards)} cards")
     return problems
 
@@ -249,8 +267,10 @@ def main():
             print(f"wrote cards for {ck}: {len(done[ck][1])} cards")
         except Exception as e:
             failed.append(ck); print(f"!! {ck}: {e}")
+    for ck in failed:          # yellow warning, not a failed run: the quick cards stay and the next edit retries
+        print(f"::warning::Couldn't write cards for {ck}; its quick cards stay for now")
     if not done:
-        sys.exit(1 if failed else 0)
+        return
     for attempt in range(4):
         git("pull", "--rebase", "--quiet")
         data = json.load(open(EDITS, encoding="utf-8"))
@@ -273,8 +293,6 @@ def main():
             git("reset", "-q", "--hard", "HEAD~1"); time.sleep(5)
     else:
         print("!! couldn't save the cards after 4 tries"); sys.exit(1)
-    if failed:
-        sys.exit(1)
 
 
 if __name__ == "__main__":
