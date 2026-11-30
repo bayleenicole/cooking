@@ -1083,7 +1083,7 @@
       ]
      },
      {
-      "title": "Add of Biscoff",
+      "title": "Add to Blender",
       "text": "Add 2 of the Biscoff cookies, protein powder, eggnog creamer, almond milk, cottage cheese, almond butter, and ice to a blender.",
       "uses": [
        "4 Biscoff cookies, divided",
@@ -1100,15 +1100,18 @@
       "text": "Blend until smooth."
      },
      {
-      "title": "Pour",
-      "text": "Pour into a glass and top with two whole Biscoff cookies."
+      "title": "Pour & Top",
+      "text": "Pour into a glass and top with two whole Biscoff cookies.",
+      "uses": [
+       "2 whole Biscoff cookies"
+      ]
      },
      {
-      "title": "Serve Immediately",
+      "title": "Serve",
       "text": "Serve immediately."
      }
     ],
-    "by": "rules",
+    "by": "claude",
     "src": "eoquoo",
     "steps": [
      {
