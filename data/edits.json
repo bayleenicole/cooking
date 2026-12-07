@@ -1329,67 +1329,76 @@
       ]
      },
      {
-      "title": "Sweet potatoes: Preheat Oven",
-      "text": "Preheat oven to 425°F."
-     },
-     {
-      "title": "Sweet potatoes: Toss Sweet",
-      "text": "Toss the sweet potatoes with olive oil, smoked paprika, salt, and pepper. Spread onto a baking sheet and roast for 25-30 minutes, flipping halfway through.",
-      "timer": 1500,
+      "title": "Sweet Potatoes: Season",
+      "text": "Preheat oven to 425°F. Toss the sweet potatoes with olive oil, smoked paprika, salt, and pepper, then spread onto a baking sheet.",
       "uses": [
        "2 medium sweet potatoes, cubed",
        "1 tbsp olive oil",
        "1/2 tsp smoked paprika",
-       "Salt and pepper, to taste",
-       "1 tbsp olive oil",
-       "1 tsp smoked paprika",
-       "Salt and pepper, to taste",
-       "2 tbsp olive oil",
        "Salt and pepper, to taste"
       ]
      },
      {
-      "title": "Sweet potatoes: Toss",
-      "text": "Toss with hot honey immediately after removing from the oven.",
+      "title": "Sweet Potatoes: Roast",
+      "text": "Roast for 25-30 minutes, flipping halfway through. Toss with hot honey immediately after removing from the oven.",
+      "timer": 1500,
+      "while": "While these roast, make the dressing and cook the chicken.",
       "uses": [
-       "1 tbsp hot honey, divided",
-       "2 tsp honey"
+       "1 tbsp hot honey (divided; save a little for drizzling)"
       ]
      },
      {
-      "title": "Chicken: Toss Chicken",
-      "text": "Toss the chicken with olive oil and seasonings. Cook in a skillet over medium-high heat for 8-10 minutes until golden and cooked through to 165°F.",
-      "timer": 480,
-      "uses": [
-       "1 lb chicken breast, cubed"
-      ]
-     },
-     {
-      "title": "Creamy lemon Dijon dressing: Whisk Together",
+      "title": "Dressing: Whisk",
       "text": "Whisk together all the dressing ingredients, adding water until you reach your desired consistency.",
       "uses": [
+       "1/2 cup Greek yogurt",
+       "2 tbsp olive oil",
+       "2 tbsp lemon juice",
+       "1 tbsp Dijon mustard",
+       "2 tsp honey",
+       "Salt and pepper, to taste",
        "Water, to thin"
       ]
      },
      {
-      "title": "Salad: Massage Kale",
-      "text": "Massage the kale with a few spoonfuls of the dressing until softened.",
+      "title": "Chicken: Season",
+      "text": "Toss the chicken with olive oil and seasonings.",
       "uses": [
-       "4 cups chopped kale"
+       "1 lb chicken breast, cubed",
+       "1 tbsp olive oil",
+       "1 tsp smoked paprika",
+       "1 tsp garlic powder",
+       "1/2 tsp onion powder",
+       "Salt and pepper, to taste"
       ]
      },
      {
-      "title": "Salad: Add Chicken",
+      "title": "Chicken: Cook",
+      "text": "Cook in a skillet over medium-high heat for 8-10 minutes until golden and cooked through to 165°F.",
+      "timer": 480
+     },
+     {
+      "title": "Salad: Massage the Kale",
+      "text": "Massage the kale with a few spoonfuls of the dressing until softened.",
+      "uses": [
+       "4 cups chopped kale",
+       "A few spoonfuls of dressing"
+      ]
+     },
+     {
+      "title": "Salad: Assemble",
       "text": "Add the chicken, roasted sweet potatoes, avocado, cucumber, feta, and pumpkin seeds. Finish with the remaining dressing and an extra drizzle of hot honey.",
       "uses": [
        "1 avocado, diced",
        "1/2 cucumber, diced",
        "1/2 cup crumbled feta",
-       "1/4 cup roasted pumpkin seeds"
+       "1/4 cup roasted pumpkin seeds",
+       "Remaining dressing",
+       "Extra hot honey"
       ]
      }
     ],
-    "by": "rules",
+    "by": "claude",
     "src": "12cumko",
     "steps": [
      {
