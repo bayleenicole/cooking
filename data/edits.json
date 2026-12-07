@@ -1132,7 +1132,160 @@
     "video": "Serves: 1  ·  Fat 18 | Carbs 29 | Protein 33",
     "slug": "high-protein-eggnog-shake"
    }
+  },
+  "creamy-roasted-red-pepper-pasta": {
+   "cook": {
+    "title": "Creamy Roasted Red Pepper Pasta",
+    "ingredients": [
+     "8 oz rigatoni or Brami pasta",
+     "1/2 cup reserved pasta water, divided, or as needed",
+     "Salt and pepper, to taste",
+     "1 tbsp olive oil",
+     "1 small shallot, diced",
+     "3 cloves garlic, minced",
+     "1 tbsp tomato paste",
+     "1/2 tsp smoked paprika",
+     "1/4 tsp red pepper flakes",
+     "1 jar (12 oz) roasted red peppers, drained",
+     "1 cup 2% cottage cheese",
+     "1/2 cup freshly grated Parmesan, divided",
+     "1 tsp lemon juice",
+     "Fresh basil, for garnish"
+    ],
+    "slides": [
+     {
+      "title": "Gather Ingredients",
+      "gather": true,
+      "text": "Get everything out before you start",
+      "uses": [
+       "8 oz rigatoni or Brami pasta",
+       "1/2 cup reserved pasta water, divided, or as needed",
+       "Salt and pepper, to taste",
+       "1 tbsp olive oil",
+       "1 small shallot, diced",
+       "3 cloves garlic, minced",
+       "1 tbsp tomato paste",
+       "1/2 tsp smoked paprika",
+       "1/4 tsp red pepper flakes",
+       "1 jar (12 oz) roasted red peppers, drained",
+       "1 cup 2% cottage cheese",
+       "1/2 cup freshly grated Parmesan, divided",
+       "1 tsp lemon juice",
+       "Fresh basil, for garnish"
+      ]
+     },
+     {
+      "title": "Bring Large Pot",
+      "text": "Bring a large pot of salted water to a boil and cook the pasta until al dente.",
+      "uses": [
+       "8 oz rigatoni or Brami pasta",
+       "1/2 cup reserved pasta water, divided, or as needed"
+      ]
+     },
+     {
+      "title": "Reserve of Pasta",
+      "text": "Reserve 1 cup of pasta water before draining."
+     },
+     {
+      "title": "Heat Olive Oil",
+      "text": "Heat olive oil in a skillet over medium heat.",
+      "uses": [
+       "1 tbsp olive oil"
+      ]
+     },
+     {
+      "title": "Add Shallot",
+      "text": "Add the shallot and sauté for 3-4 minutes until softened.",
+      "timer": 180,
+      "uses": [
+       "1 small shallot, diced"
+      ]
+     },
+     {
+      "title": "Add Garlic",
+      "text": "Add the garlic, tomato paste, smoked paprika, and red pepper flakes.",
+      "uses": [
+       "Salt and pepper, to taste",
+       "3 cloves garlic, minced",
+       "1 tbsp tomato paste",
+       "1/2 tsp smoked paprika",
+       "1/4 tsp red pepper flakes",
+       "1 jar (12 oz) roasted red peppers, drained"
+      ]
+     },
+     {
+      "title": "Cook",
+      "text": "Cook for another 1-2 minutes until fragrant and the tomato paste darkens.",
+      "timer": 60
+     },
+     {
+      "title": "Transfer Mixture",
+      "text": "Transfer the mixture to a blender along with the roasted red peppers, cottage cheese, Parmesan, lemon juice, and 1/4 cup of pasta water.",
+      "uses": [
+       "1 cup 2% cottage cheese",
+       "1/2 cup freshly grated Parmesan, divided",
+       "1 tsp lemon juice"
+      ]
+     },
+     {
+      "title": "Blend",
+      "text": "Blend until completely smooth."
+     },
+     {
+      "title": "Pour Sauce Back",
+      "text": "Pour the sauce back into the skillet over low heat."
+     },
+     {
+      "title": "Add Cooked Pasta",
+      "text": "Add the cooked pasta and toss, gradually adding more pasta water until the sauce is silky and coats the noodles."
+     },
+     {
+      "title": "Avoid Bringing Sauce",
+      "text": "Avoid bringing the sauce to a boil."
+     },
+     {
+      "title": "Taste",
+      "text": "Taste and adjust with salt and pepper."
+     },
+     {
+      "title": "Finish",
+      "text": "Finish with freshly grated Parmesan, torn basil, and a little cracked black pepper.",
+      "uses": [
+       "Fresh basil, for garnish"
+      ]
+     }
+    ],
+    "by": "rules",
+    "src": "40mz5h",
+    "steps": [
+     {
+      "part": null,
+      "steps": [
+       "Bring a large pot of salted water to a boil and cook the pasta until al dente.",
+       "Reserve 1 cup of pasta water before draining.",
+       "Heat olive oil in a skillet over medium heat.",
+       "Add the shallot and sauté for 3-4 minutes until softened.",
+       "Add the garlic, tomato paste, smoked paprika, and red pepper flakes.",
+       "Cook for another 1-2 minutes until fragrant and the tomato paste darkens.",
+       "Transfer the mixture to a blender along with the roasted red peppers, cottage cheese, Parmesan, lemon juice, and 1/4 cup of pasta water.",
+       "Blend until completely smooth.",
+       "Pour the sauce back into the skillet over low heat.",
+       "Add the cooked pasta and toss, gradually adding more pasta water until the sauce is silky and coats the noodles.",
+       "Avoid bringing the sauce to a boil.",
+       "Taste and adjust with salt and pepper.",
+       "Finish with freshly grated Parmesan, torn basil, and a little cracked black pepper."
+      ]
+     }
+    ],
+    "category": "Dinner",
+    "description": "Silky blended roasted red pepper and cottage cheese sauce tossed with pasta and finished with fresh basil",
+    "serves": 1,
+    "prep": null,
+    "cook": null,
+    "video": "",
+    "slug": "creamy-roasted-red-pepper-pasta"
+   }
   }
  },
- "updated": "2026-11-30T15:24:37.300Z"
+ "updated": "2026-12-07T19:54:56.094Z"
 }
