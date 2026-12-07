@@ -1285,7 +1285,175 @@
     "video": "",
     "slug": "creamy-roasted-red-pepper-pasta"
    }
+  },
+  "crispy-chicken-and-hot-honey-sweet-potato-salad": {
+   "cook": {
+    "title": "Crispy Chicken & Hot Honey Sweet Potato Salad",
+    "ingredients": [
+     "For the sweet potatoes:",
+     "2 medium sweet potatoes, cubed",
+     "1 tbsp olive oil",
+     "1/2 tsp smoked paprika",
+     "Salt and pepper, to taste",
+     "1 tbsp hot honey, divided",
+     "For the chicken:",
+     "1 lb chicken breast, cubed",
+     "1 tbsp olive oil",
+     "1 tsp smoked paprika",
+     "1 tsp garlic powder",
+     "1/2 tsp onion powder",
+     "Salt and pepper, to taste",
+     "For the creamy lemon Dijon dressing:",
+     "1/2 cup Greek yogurt",
+     "2 tbsp olive oil",
+     "2 tbsp lemon juice",
+     "1 tbsp Dijon mustard",
+     "2 tsp honey",
+     "Salt and pepper, to taste",
+     "Water, to thin",
+     "For the salad:",
+     "4 cups chopped kale",
+     "1 avocado, diced",
+     "1/2 cucumber, diced",
+     "1/2 cup crumbled feta",
+     "1/4 cup roasted pumpkin seeds"
+    ],
+    "slides": [
+     {
+      "title": "Gather Ingredients",
+      "gather": true,
+      "text": "Get everything out before you start",
+      "uses": [
+       "§Sweet potatoes",
+       "2 medium sweet potatoes, cubed",
+       "1 tbsp olive oil",
+       "1/2 tsp smoked paprika",
+       "Salt and pepper, to taste",
+       "1 tbsp hot honey, divided",
+       "§Chicken",
+       "1 lb chicken breast, cubed",
+       "1 tbsp olive oil",
+       "1 tsp smoked paprika",
+       "1 tsp garlic powder",
+       "1/2 tsp onion powder",
+       "Salt and pepper, to taste",
+       "§Creamy lemon Dijon dressing",
+       "1/2 cup Greek yogurt",
+       "2 tbsp olive oil",
+       "2 tbsp lemon juice",
+       "1 tbsp Dijon mustard",
+       "2 tsp honey",
+       "Salt and pepper, to taste",
+       "Water, to thin",
+       "§Salad",
+       "4 cups chopped kale",
+       "1 avocado, diced",
+       "1/2 cucumber, diced",
+       "1/2 cup crumbled feta",
+       "1/4 cup roasted pumpkin seeds"
+      ]
+     },
+     {
+      "title": "Sweet potatoes: Preheat Oven",
+      "text": "Preheat oven to 425°F."
+     },
+     {
+      "title": "Sweet potatoes: Toss Sweet",
+      "text": "Toss the sweet potatoes with olive oil, smoked paprika, salt, and pepper. Spread onto a baking sheet and roast for 25-30 minutes, flipping halfway through.",
+      "timer": 1500,
+      "uses": [
+       "2 medium sweet potatoes, cubed",
+       "1 tbsp olive oil",
+       "1/2 tsp smoked paprika",
+       "Salt and pepper, to taste",
+       "1 tbsp olive oil",
+       "1 tsp smoked paprika",
+       "Salt and pepper, to taste",
+       "2 tbsp olive oil",
+       "Salt and pepper, to taste"
+      ]
+     },
+     {
+      "title": "Sweet potatoes: Toss",
+      "text": "Toss with hot honey immediately after removing from the oven.",
+      "uses": [
+       "1 tbsp hot honey, divided",
+       "2 tsp honey"
+      ]
+     },
+     {
+      "title": "Chicken: Toss Chicken",
+      "text": "Toss the chicken with olive oil and seasonings. Cook in a skillet over medium-high heat for 8-10 minutes until golden and cooked through to 165°F.",
+      "timer": 480,
+      "uses": [
+       "1 lb chicken breast, cubed"
+      ]
+     },
+     {
+      "title": "Creamy lemon Dijon dressing: Whisk Together",
+      "text": "Whisk together all the dressing ingredients, adding water until you reach your desired consistency.",
+      "uses": [
+       "Water, to thin"
+      ]
+     },
+     {
+      "title": "Salad: Massage Kale",
+      "text": "Massage the kale with a few spoonfuls of the dressing until softened.",
+      "uses": [
+       "4 cups chopped kale"
+      ]
+     },
+     {
+      "title": "Salad: Add Chicken",
+      "text": "Add the chicken, roasted sweet potatoes, avocado, cucumber, feta, and pumpkin seeds. Finish with the remaining dressing and an extra drizzle of hot honey.",
+      "uses": [
+       "1 avocado, diced",
+       "1/2 cucumber, diced",
+       "1/2 cup crumbled feta",
+       "1/4 cup roasted pumpkin seeds"
+      ]
+     }
+    ],
+    "by": "rules",
+    "src": "12cumko",
+    "steps": [
+     {
+      "part": "For the sweet potatoes:",
+      "steps": [
+       "Preheat oven to 425°F.",
+       "Toss the sweet potatoes with olive oil, smoked paprika, salt, and pepper. Spread onto a baking sheet and roast for 25-30 minutes, flipping halfway through.",
+       "Toss with hot honey immediately after removing from the oven."
+      ]
+     },
+     {
+      "part": "For the chicken:",
+      "steps": [
+       "Toss the chicken with olive oil and seasonings. Cook in a skillet over medium-high heat for 8-10 minutes until golden and cooked through to 165°F."
+      ]
+     },
+     {
+      "part": "For the creamy lemon Dijon dressing:",
+      "steps": [
+       "Whisk together all the dressing ingredients, adding water until you reach your desired consistency."
+      ]
+     },
+     {
+      "part": "For the salad:",
+      "steps": [
+       "Massage the kale with a few spoonfuls of the dressing until softened.",
+       "Add the chicken, roasted sweet potatoes, avocado, cucumber, feta, and pumpkin seeds. Finish with the remaining dressing and an extra drizzle of hot honey."
+      ]
+     }
+    ],
+    "category": "Dinner",
+    "description": "Crispy spiced chicken and hot honey sweet potatoes over kale with a creamy lemon Dijon dressing",
+    "serves": 1,
+    "prep": null,
+    "cook": null,
+    "video": "",
+    "slug": "crispy-chicken-and-hot-honey-sweet-potato-salad"
+   }
   }
  },
- "updated": "2026-12-07T19:54:56.094Z"
+ "updated": "2026-12-07T19:55:33.584Z"
 }
