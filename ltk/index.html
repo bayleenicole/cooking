@@ -43,6 +43,8 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:8px;padding-bottom:8px}
 nav button{border:0;color:var(--ink);background:transparent;font-weight:500;min-height:40px;padding:0 4px;font-size:15px;white-space:nowrap}
 nav button[aria-pressed=true]{background:var(--panel);color:var(--berry);font-weight:700}
+.alert{margin:10px 0 0;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.4;background:light-dark(#fdecd6,#4a3420);color:light-dark(#6b3d0c,#f6d3a4);border:1px solid light-dark(#f3c98f,#7a5530)}
+.alert b{display:block;margin-bottom:2px}
 #bar{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);min-height:30px;padding-top:6px}
 #bar span{flex:1}
 #bar button{min-height:32px;border:0;padding:0 4px;font-size:14px;text-decoration:underline}
@@ -139,7 +141,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 <div id="app" hidden>
   <nav><div class="wrap" id="tabs"></div></nav>
-  <div class="wrap"><div id="bar"><span id="note">Loading…</span><button id="refresh">Refresh</button></div></div>
+  <div class="wrap"><div id="alerts"></div><div id="bar"><span id="note">Loading…</span><button id="refresh">Refresh</button></div></div>
   <main class="wrap"><div id="list"></div>
     <div class="acc" id="acc"><span id="sAccL">My guesses: no reviews yet</span> · goal 90%<div class="meter"><i id="sBar" style="width:0"></i><u title="90% goal"></u></div></div>
   </main>
@@ -191,7 +193,7 @@ const TABS = [
 let tab = "review";
 const docs = {};          // id -> {path, sha, data}  (data = what's on GitHub)
 const ops = {};           // id -> [fn]  Baylee's changes not saved yet
-let stats = {approved:0, fixed:0};
+let stats = {approved:0, fixed:0}, runStatus = null;
 const openFix = new Set(), drafts = {};
 const photoURL = {};      // path -> object URL
 let loading = false;
@@ -242,7 +244,10 @@ function setNote(){
   else if (failed) n.textContent = "Couldn’t save. Check your connection; tap Refresh to try again.";
   else if (unsaved()) n.textContent = "Saving…";
   else if (loading) n.textContent = "Loading…";
-  else n.textContent = "All changes saved";
+  else {
+    const at = runStatus && runStatus.lastFetch && new Date(runStatus.lastFetch.at);
+    n.textContent = "All changes saved" + (at && !isNaN(at) ? " · Instagram checked " + (at.toDateString() === new Date().toDateString() ? "today " : at.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + " ") + at.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}) : "");
+  }
 }
 addEventListener("beforeunload", e => { if (unsaved()) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -266,6 +271,8 @@ async function load(){
     for (const id in docs) if (!seen.has(id) && !(ops[id] && ops[id].length)) delete docs[id];
     const st = await readJSON("ltk/stats.json").catch(() => null);
     if (st && st.data) stats = {approved: +st.data.approved || 0, fixed: +st.data.fixed || 0};
+    const rs = await readJSON("ltk/status.json").catch(() => null);
+    runStatus = rs && rs.data && typeof rs.data === "object" ? rs.data : null;
     failed = false;
   } catch(e){ failed = true; }
   loading = false; setNote(); render();
@@ -388,7 +395,18 @@ function render(){
   const show = ps.filter(p => t.s.includes(p.status || "review")).sort((a, b) => String(b.postedAt).localeCompare(String(a.postedAt)));
   $("list").innerHTML = show.length ? show.map(postHTML).join("") :
     `<div class="empty"><h2>${loading ? "Loading…" : tab === "review" ? "All caught up" : "Nothing here yet"}</h2><p>${tab === "review" && !loading ? "New posts and stories show up here after each daily run." : ""}</p></div>`;
-  watchPosts(); dock();
+  watchPosts(); dock(); alerts();
+}
+/* problems the daily runs reported */
+function alerts(){
+  const s = runStatus || {}, out = [];
+  if (s.ltk && s.ltk.needsLogin) out.push(["LTK signed you out", "Sign back in to LTK in Chrome on the Mac Mini so your drafts can be built. Your approvals are saved and will go through after."]);
+  const ig = s.instagram || {};
+  if (ig.error || (s.lastFetch && (s.lastFetch.errors || []).some(e => /Instagram|key/i.test(e))))
+    out.push(["Instagram isn’t connecting", "New posts aren’t coming in. Tell Caleb so he can renew the Instagram key."]);
+  const old = s.lastFetch && new Date(s.lastFetch.at);
+  if (old && !isNaN(old) && Date.now() - old > 36 * 3600e3) out.push(["No new check in over a day", "The daily Instagram check hasn’t run since " + old.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ". Tell Caleb."]);
+  $("alerts").innerHTML = out.map(([t, m]) => `<div class="alert" role="status"><b>${esc(t)}</b>${esc(m)}</div>`).join("");
 }
 /* the bottom bar follows whichever post fills most of the screen */
 const seenRatio = {}; let current = null;
