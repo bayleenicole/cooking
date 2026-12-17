@@ -51,7 +51,7 @@ nav button[aria-pressed=true]{background:var(--panel);color:var(--berry);font-we
 
 #list{display:grid;gap:18px;padding:10px 0 24px}
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.post{background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.post{background:var(--panel);border-radius:16px;overflow:hidden;overflow:clip;border:1px solid var(--line)}
 .pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--alt);scrollbar-width:none}
 .pics div{flex:0 0 100%;scroll-snap-align:center;height:min(40vh,340px);display:flex;align-items:center;justify-content:center;cursor:zoom-in}
 .pics img{max-width:100%;max-height:100%;object-fit:contain;display:block}
@@ -71,6 +71,19 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .mt .th{flex:none;width:52px;height:52px;border-radius:10px;background:var(--alt);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--berry);font-weight:700;border:1px solid var(--line);padding:0;min-height:0}
 .mt .th img{width:100%;height:100%;object-fit:cover}
 .mt b{color:var(--ink);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.opt{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:6px 6px 8px;min-height:0;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:500;position:relative}
+.opt .im{aspect-ratio:1;border-radius:8px;background:var(--alt);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:4px}
+.opt .im img{width:100%;height:100%;object-fit:cover}
+.opt b{font-size:14px;margin-top:6px;color:var(--berry2)}
+.opt span{font-size:13px;color:var(--mute);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt.on{border-color:var(--berry);box-shadow:inset 0 0 0 2px var(--berry);background:var(--alt)}
+.opt.on::after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--berry);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+.opt:disabled{opacity:.5}
+.opt .pr{color:var(--ink);font-weight:600;font-size:14px}
+.minor{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.minor button{min-height:42px;font-size:15px;border-color:var(--line);color:var(--ink)}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
 .acts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:12px}
 .done{margin-top:8px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .done.ok{color:var(--ok)}.done.fx{color:var(--warn)}.done.sk{color:var(--mute)}
@@ -145,7 +158,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <main class="wrap"><div id="list"></div>
     <div class="acc" id="acc"><span id="sAccL">My guesses: no reviews yet</span> · goal 90%<div class="meter"><i id="sBar" style="width:0"></i><u title="90% goal"></u></div></div>
   </main>
-  <div id="dock" hidden><div class="wrap"><button class="th" id="dockPic" aria-label="View photo"></button><p id="dockTxt"></p><button class="p" id="dockSend">Send to LTK</button></div></div>
+  <div id="dock" hidden><div class="wrap"><button class="th" id="dockPic" aria-label="View photo"></button><p id="dockTxt"></p><button class="p" id="dockSend">Send</button></div></div>
 </div>
 <div id="zoom" hidden><img id="zoomImg" alt=""><button id="zoomX" aria-label="Close">Close</button></div>
 
@@ -186,8 +199,8 @@ async function readJSON(path){
 /* ---------- state ---------- */
 const TABS = [
   {k:"review", t:"Review", s:["review"]},
-  {k:"linking", t:"In LTK", s:["ready","linking"]},
-  {k:"drafted", t:"Drafts", s:["drafted"]},
+  {k:"linking", t:"Linking", s:["ready","linking"]},
+  {k:"drafted", t:"Done", s:["drafted"]},
   {k:"skipped", t:"Skipped", s:["skipped"]}
 ];
 let tab = "review";
@@ -333,16 +346,52 @@ function matchLine(i){
   return `<div class="mt">${pic}<span><b>${m.exact ? "Exact match" : "Similar"}</b>${bits ? " · " + bits : ""}${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">View</a>` : ""}</span></div>`;
 }
 function ltkLine(i){
-  if (!i.ltk) return "";
-  const map = {saved:["Saved to LTK folder",0], tagged:["Auto-Tag found it",0], added:["Added to the draft by hand",0], notfound:["Couldn’t find it on LTK",1], removed:["Removed from Auto-Tag results",1]};
-  const [t, bad] = map[i.ltk] || [i.ltk, 0];
-  return `<div class="ltk ${bad ? "bad" : ""}">${esc(t)}${i.ltkNote ? " · " + esc(i.ltkNote) : ""}</div>`;
+  let h = "";
+  if (i.ltk){
+    const map = {saved:["LTK: saved to folder",0], tagged:["LTK: in the draft",0], added:["LTK: added to the draft",0], notfound:["LTK: couldn’t find it",1], removed:["LTK: removed from Auto-Tag results",1]};
+    const [t, bad] = map[i.ltk] || ["LTK: " + i.ltk, 0];
+    h += `<div class="ltk ${bad ? "bad" : ""}">${esc(t)}${i.ltkNote ? " · " + esc(i.ltkNote) : ""}</div>`;
+  }
+  if (i.shopmy){
+    const map = {linked:["ShopMy: link made",0], notfound:["ShopMy: couldn’t make a link",1]};
+    const [t, bad] = map[i.shopmy] || ["ShopMy: " + i.shopmy, 0];
+    const u = safeUrl(i.shopmyUrl);
+    h += `<div class="ltk ${bad ? "bad" : ""}">${esc(t)}${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">link</a>` : ""}${i.shopmyNote ? " · " + esc(i.shopmyNote) : ""}</div>`;
+  }
+  return h;
+}
+const TIERS = [["exact","Exact"],["similar","Similar"],["dupe","Dupe"]];
+/* the three choices; older files had one "match" */
+function optionsOf(i){
+  const o = Object.assign({}, i.options || {});
+  if (i.match && i.match.title && !o.exact && !o.similar) o[i.match.exact ? "exact" : "similar"] = i.match;
+  return TIERS.some(([k]) => o[k] && o[k].title) ? o : null;
+}
+function optLine(i){       // compact view of what she picked, after sending
+  const o = optionsOf(i), k = i.pick || (o && (o.exact ? "exact" : o.similar ? "similar" : "dupe")), m = o && o[k];
+  if (!m) return "";
+  const pic = m.image ? `<button class="th" data-zoom="${esc(m.image)}" aria-label="View product photo">${imgTag(m.image, m.title)}</button>` : `<span class="th">?</span>`;
+  const bits = [m.retailer, m.price].filter(Boolean).map(esc).join(" · ");
+  return `<div class="mt">${pic}<span><b>${esc((TIERS.find(t => t[0] === k) || [0, k])[1])}</b>${bits ? " · " + bits : ""}${safeUrl(m.url) ? ` · <a href="${esc(m.url)}" target="_blank" rel="noopener">View</a>` : ""}</span></div>`;
 }
 function itemHTML(p, i, editable){
   const d = i.decision || "pending", key = p.id + "|" + i.id;
   const unsure = i.source !== "baylee" && /^low/i.test(i.confidence || "");
-  let h = `<h3>${esc(i.label || "Unnamed item")}${unsure ? '<span class="tag">Not sure</span>' : ""}</h3>${i.source === "baylee" ? "" : matchLine(i)}`;
+  const opts = i.source === "baylee" ? null : optionsOf(i);
+  let h = `<h3>${esc(i.label || "Unnamed item")}${unsure ? '<span class="tag">Not sure</span>' : ""}</h3>`;
   const A = (a, label, cls = "") => `<button class="${cls}" data-act="${a}" data-post="${esc(p.id)}" data-item="${esc(i.id)}">${label}</button>`;
+  if (editable && opts && !openFix.has(key) && (d === "pending" || d === "approved")){
+    h += `<div class="opts" role="group" aria-label="Pick a link">${TIERS.map(([k, name]) => {
+      const m = opts[k];
+      if (!m || !m.title) return `<button class="opt" disabled><div class="im">None found</div><b>${name}</b><span>&nbsp;</span></button>`;
+      const on = d === "approved" && (i.pick || "") === k;
+      return `<button class="opt${on ? " on" : ""}" aria-pressed="${on}" data-act="pick" data-tier="${k}" data-post="${esc(p.id)}" data-item="${esc(i.id)}"><div class="im">${m.image ? imgTag(m.image, "") : esc(m.retailer || "")}</div><b>${name}</b><span class="pr">${esc(m.price || " ")}</span><span>${esc(m.retailer || m.title)}</span></button>`;
+    }).join("")}</div>`;
+    h += d === "approved" ? `<div class="hint">Tap the same card again to undo.</div>` : "";
+    h += `<div class="minor">${A("fix","Fix item")}${A("skipped","Skip")}</div>`;
+    return `<li class="it">${h}</li>`;
+  }
+  if (i.source !== "baylee" && d !== "fixed" && d !== "skipped") h += editable && !opts ? matchLine(i) : optLine(i) || (editable ? matchLine(i) : "");
   if (editable){
     if (openFix.has(key)){
       h += `<div class="row"><input id="fx-${esc(key)}" data-fix="${esc(key)}" placeholder="Brand and item, e.g. Abercrombie 90s jean" value="${esc(drafts["fx-" + key] ?? i.fix ?? "")}" aria-label="Correct brand and item" enterkeyhint="done"></div><div class="row">${A("savefix","Save","p")}${A("cancelfix","Cancel")}</div>`;
@@ -368,10 +417,10 @@ function postHTML(p){
   const P = (a, label, cls = "", dis = false) => `<button class="${cls}" data-act="${a}" data-post="${esc(p.id)}" ${dis ? "disabled" : ""}>${label}</button>`;
   let foot;
   if (editable){
-    foot = `<div class="foot"><p>${pending ? `${pending} item${pending > 1 ? "s" : ""} left to check.` : items.length ? "All checked. Send it and the next run builds the LTK draft." : "Nothing was found. Add items above, or mark it as no products."}</p><div class="btns">${P("noprod","No products")}${P("send","Send to LTK","p", pending > 0 || !items.length)}</div></div>`;
+    foot = `<div class="foot"><p>${pending ? `${pending} item${pending > 1 ? "s" : ""} left to check.` : items.length ? "All checked. Send it and the next run makes the LTK draft and ShopMy links." : "Nothing was found. Add items above, or mark it as no products."}</p><div class="btns">${P("noprod","No products")}${P("send","Send","p", pending > 0 || !items.length)}</div></div>`;
   } else {
-    const msg = {ready:"Approved. The next run builds the LTK draft.", linking:"Being linked in LTK now.", drafted:"Draft is ready in LTK. Open the LTK app to look it over and publish.", skipped:"No products to link."}[st] || "";
-    const extra = [p.ltkFolder ? "Folder: " + p.ltkFolder + "." : "", p.ltkNote || ""].filter(Boolean).map(esc).join(" ");
+    const msg = {ready:"Sent. The next run makes the LTK draft and ShopMy links.", linking:"Being linked in LTK and ShopMy now.", drafted:"Done. The LTK draft is ready: open the LTK app to look it over and publish. ShopMy links are made.", skipped:"No products to link."}[st] || "";
+    const extra = [p.ltkFolder ? "LTK folder: " + p.ltkFolder + "." : "", p.shopmyCollection ? "ShopMy collection: " + p.shopmyCollection + "." : "", p.ltkNote || "", p.shopmyNote || ""].filter(Boolean).map(esc).join(" ");
     foot = `<div class="foot"><p>${esc(msg)} ${extra}</p>${st === "ready" || st === "skipped" ? `<div class="btns one">${P("reopen","Reopen")}</div>` : ""}</div>`;
   }
   const add = editable ? `<div class="add"><label for="ad-${esc(p.id)}">Missed something?</label><div class="row"><input id="ad-${esc(p.id)}" data-add="${esc(p.id)}" placeholder="e.g. Abercrombie jeans" value="${esc(drafts["ad-" + p.id] ?? "")}" enterkeyhint="done">${P("add","Add","p")}</div></div>` : "";
@@ -401,6 +450,7 @@ function render(){
 function alerts(){
   const s = runStatus || {}, out = [];
   if (s.ltk && s.ltk.needsLogin) out.push(["LTK signed you out", "Sign back in to LTK in Chrome on the Mac Mini so your drafts can be built. Your approvals are saved and will go through after."]);
+  if (s.shopmy && s.shopmy.needsLogin) out.push(["ShopMy signed you out", "Sign back in to ShopMy in Chrome on the Mac Mini so your links can be made. Your approvals are saved."]);
   const ig = s.instagram || {};
   if (ig.error || (s.lastFetch && (s.lastFetch.errors || []).some(e => /Instagram|key/i.test(e))))
     out.push(["Instagram isn’t connecting", "New posts aren’t coming in. Tell Caleb so he can renew the Instagram key."]);
@@ -457,6 +507,10 @@ const onItem = (pid, iid, fn) => change(pid, p => { const it = (p.items || []).f
 function act(a, d){
   const now = new Date().toISOString(), key = d.post + "|" + d.item;
   if (a === "approved" || a === "skipped") return onItem(d.post, d.item, it => { it.decision = a; it.decidedAt = now; });
+  if (a === "pick") return onItem(d.post, d.item, it => {
+    if (it.decision === "approved" && it.pick === d.tier) { it.decision = "pending"; delete it.pick; delete it.decidedAt; }
+    else { it.decision = "approved"; it.pick = d.tier; it.decidedAt = now; }
+  });
   if (a === "fix"){ openFix.add(key); render(); const f = $("fx-" + key); if (f) f.focus(); return; }
   if (a === "cancelfix"){ openFix.delete(key); delete drafts["fx-" + key]; document.activeElement?.blur(); render(); return; }
   if (a === "savefix"){
@@ -468,7 +522,7 @@ function act(a, d){
   if (a === "undo") return change(d.post, p => {
     const k = (p.items || []).findIndex(x => x.id === d.item); if (k < 0) return;
     if (p.items[k].source === "baylee") p.items.splice(k, 1);
-    else { p.items[k].decision = "pending"; delete p.items[k].fix; delete p.items[k].decidedAt; }
+    else { p.items[k].decision = "pending"; delete p.items[k].fix; delete p.items[k].pick; delete p.items[k].decidedAt; }
   });
   if (a === "add"){
     const inp = $("ad-" + d.post), v = (inp?.value || "").trim();
