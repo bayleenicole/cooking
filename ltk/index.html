@@ -98,6 +98,22 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .foot .btns.one{grid-template-columns:1fr}
 .ltk{font-size:14px;margin-top:6px;color:var(--ok);font-weight:600}
 .ltk.bad{color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.tile{display:block;padding:0;min-height:0;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);color:var(--ink);font-weight:400}
+.tile .ti{aspect-ratio:4/5;background:var(--alt);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.tile .ti img{width:100%;height:100%;object-fit:cover}
+.tile .ti i{position:absolute;top:8px;left:8px;font-style:normal;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:#3E3437;border-radius:20px;padding:2px 9px}
+.tile .ti u{position:absolute;top:8px;right:8px;text-decoration:none;font-size:12px;font-weight:700;background:var(--berry);color:#fff;border-radius:20px;padding:2px 9px}
+.tile .tb{padding:8px 10px 10px}
+.tile .tb b{display:block;font-size:15px;font-weight:600}
+.tile .tb span{display:block;font-size:13px;color:var(--mute)}
+.chip{font-style:normal;display:inline-block;margin-top:6px;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--alt);color:var(--berry2)}
+.chip.go{background:var(--berry);color:#fff}.chip.ok{background:light-dark(#dff1e6,#1f3a2b);color:var(--ok)}
+.back{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.back button{min-height:44px;border:0;padding:0 8px 0 0;font-size:16px}
+.back span{flex:1;text-align:right;font-size:14px;color:var(--mute)}
 .empty{text-align:center;color:var(--mute);padding:56px 16px}
 .empty h2{color:var(--ink);font-size:28px;margin-bottom:6px}
 @media(max-width:380px){nav button{font-size:14px}header h1{font-size:24px}}
@@ -442,10 +458,45 @@ function render(){
   stat();
   const t = TABS.find(x => x.k === tab);
   const show = ps.filter(p => t.s.includes(p.status || "review")).sort((a, b) => String(b.postedAt).localeCompare(String(a.postedAt)));
-  $("list").innerHTML = show.length ? show.map(postHTML).join("") :
-    `<div class="empty"><h2>${loading ? "Loading…" : tab === "review" ? "All caught up" : "Nothing here yet"}</h2><p>${tab === "review" && !loading ? "New posts and stories show up here after each daily run." : ""}</p></div>`;
-  watchPosts(); dock(); alerts();
+  const open = openId && view(openId);
+  if (open){
+    const k = show.findIndex(p => p.id === openId);
+    $("list").innerHTML = `<div class="back"><button data-back>‹ All posts</button><span>${k >= 0 && show.length > 1 ? `${k + 1} of ${show.length}` : ""}</span></div>` + postHTML(open);
+  } else {
+    $("list").innerHTML = show.length ? `<div class="tiles">${show.map(tileHTML).join("")}</div>` :
+      `<div class="empty"><h2>${loading ? "Loading…" : tab === "review" ? "All caught up" : "Nothing here yet"}</h2><p>${tab === "review" && !loading ? "New posts and stories show up here after each daily run." : ""}</p></div>`;
+  }
+  dock(); alerts();
 }
+/* the grid of posts */
+function tileHTML(p){
+  const st = p.status || "review", items = p.items || [];
+  const left = items.filter(i => (i.decision || "pending") === "pending").length;
+  const first = (p.photos || [])[0], more = (p.photos || []).length;
+  let chip;
+  if (st === "review") chip = !items.length ? `<em class="chip">Nothing found</em>` : left ? `<em class="chip">${left} to check</em>` : `<em class="chip go">Ready to send</em>`;
+  else if (st === "drafted") chip = `<em class="chip ok">Done</em>`;
+  else if (st === "skipped") chip = `<em class="chip">No products</em>`;
+  else chip = `<em class="chip">${st === "linking" ? "Linking now" : "Sent"}</em>`;
+  return `<button class="tile" data-open="${esc(p.id)}" aria-label="${esc(kindName(p.kind))}, ${esc(shortDay(p.postedAt))}"><div class="ti">${first ? imgTag(first, "") : ""}<i>${esc(kindName(p.kind))}</i>${more > 1 ? `<u>${more} photos</u>` : ""}</div><div class="tb"><b>${items.length} item${items.length === 1 ? "" : "s"}</b><span>${esc(when(p.postedAt))}${p.sample ? " · Sample" : ""}</span>${chip}</div></button>`;
+}
+/* which post is open lives in the address (#p-<id>), so the phone's back gesture returns to the grid */
+let openId = null, fromGrid = false, gridY = 0;
+function readHash(){ const m = location.hash.match(/^#p-(.+)$/); openId = m ? decodeURIComponent(m[1]) : null; }
+readHash();
+addEventListener("hashchange", () => {
+  readHash(); render();
+  if (openId) scrollTo({top:0}); else { fromGrid = false; scrollTo({top:gridY}); }
+});
+function openPost(id){ gridY = scrollY; fromGrid = true; location.hash = "p-" + encodeURIComponent(id); }
+function closePost(){
+  if (fromGrid) history.back();
+  else { history.replaceState(null, "", location.pathname + location.search); openId = null; render(); scrollTo({top:0}); }
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-open]"); if (t) { openPost(t.dataset.open); return; }
+  if (e.target.closest("[data-back]")) closePost();
+});
 /* problems the daily runs reported */
 function alerts(){
   const s = runStatus || {}, out = [];
@@ -459,16 +510,8 @@ function alerts(){
   $("alerts").innerHTML = out.map(([t, m]) => `<div class="alert" role="status"><b>${esc(t)}</b>${esc(m)}</div>`).join("");
 }
 /* the bottom bar follows whichever post fills most of the screen */
-const seenRatio = {}; let current = null;
-const io = new IntersectionObserver(es => {
-  for (const e of es) seenRatio[e.target.dataset.id] = e.intersectionRatio;
-  let best = null, r = 0;
-  for (const el of document.querySelectorAll("#list .post")) { const v = seenRatio[el.dataset.id] || 0; if (v > r) { r = v; best = el.dataset.id; } }
-  if (best !== current) { current = best; dock(); }
-}, {threshold:[0, .1, .25, .4, .55, .7, .85, 1]});
-function watchPosts(){ io.disconnect(); document.querySelectorAll("#list .post").forEach(el => io.observe(el)); }
 function dock(){
-  const p = tab === "review" && current ? view(current) : null;
+  const p = openId ? view(openId) : null;
   if (!p || (p.status || "review") !== "review") { $("dock").hidden = true; return; }
   const items = p.items || [], left = items.filter(i => (i.decision || "pending") === "pending").length;
   const first = (p.photos || [])[0];
@@ -493,7 +536,7 @@ document.addEventListener("click", e => { const z = e.target.closest("[data-zoom
 document.addEventListener("focusout", () => setTimeout(() => { if (deferred) render(); }, 0));
 
 /* ---------- taps ---------- */
-$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; render(); scrollTo({top:0}); } });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; if (openId) closePost(); else { render(); scrollTo({top:0}); } } });
 $("list").addEventListener("input", e => { if (e.target.id) drafts[e.target.id] = e.target.value; });
 $("list").addEventListener("keydown", e => {
   if (e.key !== "Enter") return;
@@ -531,8 +574,8 @@ function act(a, d){
     const nid = "b" + Date.now().toString(36);
     return change(d.post, p => { (p.items = p.items || []).push({id: nid, source: "baylee", label: v, decision: "added", decidedAt: now}); });
   }
-  if (a === "send") return change(d.post, p => { if ((p.status || "review") === "review") { p.status = "ready"; p.reviewedAt = now; } });
-  if (a === "noprod") return change(d.post, p => { if ((p.status || "review") === "review") { p.status = "skipped"; p.reviewedAt = now; } });
+  if (a === "send"){ change(d.post, p => { if ((p.status || "review") === "review") { p.status = "ready"; p.reviewedAt = now; } }); return closePost(); }
+  if (a === "noprod"){ change(d.post, p => { if ((p.status || "review") === "review") { p.status = "skipped"; p.reviewedAt = now; } }); return closePost(); }
   if (a === "reopen") return change(d.post, p => { if (p.status === "ready" || p.status === "skipped") p.status = "review"; });
 }
 
