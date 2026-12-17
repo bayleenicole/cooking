@@ -85,6 +85,17 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .ltk.bad{color:var(--warn)}
 .empty{text-align:center;color:var(--mute);padding:56px 16px}
 .empty h2{color:var(--ink);font-size:28px;margin-bottom:6px}
+@media(max-width:380px){nav button{font-size:14px}header h1{font-size:24px}}
+@media(min-width:900px){
+  .wrap{max-width:1080px}
+  #gate{max-width:640px}
+  .post{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+  .post .L{position:sticky;top:58px;padding:16px 0 16px 16px}
+  .post .L .pics{border-radius:12px}
+  .post .L .pics div{height:min(72vh,620px)}
+  .post .R{border-left:1px solid var(--line);margin-left:16px;min-height:100%}
+  .post .R .items{margin-top:12px}
+}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(62,52,55,.12);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 #dock .wrap{display:flex;align-items:center;gap:12px}
 #dock .th{flex:none;width:52px;height:64px;border-radius:8px;overflow:hidden;background:var(--alt);padding:0;border:0;min-height:0}
@@ -93,7 +104,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 #dock p small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 #dock button.p{flex:none}
 #zoom{position:fixed;inset:0;z-index:20;background:rgba(20,12,14,.94);display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#zoom img{max-width:100%;max-height:100%;object-fit:contain}
+#zoom img{width:100%;height:100%;object-fit:contain}
 #zoom button{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;background:rgba(255,255,255,.15);color:#fff;border:0}
 
 #gate{padding-top:28px;padding-bottom:60px}
@@ -358,11 +369,11 @@ function postHTML(p){
   }
   const add = editable ? `<div class="add"><label for="ad-${esc(p.id)}">Missed something?</label><div class="row"><input id="ad-${esc(p.id)}" data-add="${esc(p.id)}" placeholder="e.g. Abercrombie jeans" value="${esc(drafts["ad-" + p.id] ?? "")}" enterkeyhint="done">${P("add","Add","p")}</div></div>` : "";
   return `<article class="post" data-id="${esc(p.id)}">
-    <div class="pics">${pics}</div>${dots}
-    <div class="meta"><h2>${esc(kindName(p.kind))}</h2><small>${esc(when(p.postedAt))}${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">Instagram</a>` : ""}${p.sample ? " · Sample for testing" : ""}</small></div>
+    <div class="L"><div class="pics">${pics}</div>${dots}</div>
+    <div class="R"><div class="meta"><h2>${esc(kindName(p.kind))}</h2><small>${esc(when(p.postedAt))}${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">Instagram</a>` : ""}${p.sample ? " · Sample for testing" : ""}</small></div>
     ${p.caption ? `<p class="cap">${esc(p.caption.length > 180 ? p.caption.slice(0, 180) + "…" : p.caption)}</p>` : ""}
     <ul class="items">${items.map(i => itemHTML(p, i, editable)).join("")}</ul>
-    ${add}${foot}</article>`;
+    ${add}${foot}</div></article>`;
 }
 
 let deferred = false;
