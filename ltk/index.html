@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LTK review">
+<meta name="theme-color" content="#B8435F">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>LTK review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFEBEE,#1d1517);--panel:light-dark(#fff,#2a1f22);--alt:light-dark(#FBDCE2,#33252a);--ink:light-dark(#3E3437,#f6e9ec);--mute:light-dark(#8C6E74,#c2a5ab);--line:light-dark(#F2CCD3,#4a3439);--berry:light-dark(#B8435F,#e47b97);--berry2:light-dark(#973450,#f09ab1);--ok:light-dark(#2f7a52,#7fd3a5);--warn:light-dark(#a8641a,#f0b46c)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;min-height:48px;border-radius:10px;padding:0 16px;border:1.5px solid var(--berry);background:transparent;color:var(--berry);font-weight:600;touch-action:manipulation}
+button.p{background:var(--berry);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--berry2);outline-offset:2px}
+input{font-size:16px;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink);width:100%}
+a{color:var(--berry)}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--berry);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 18px}
+.top{display:flex;align-items:center;gap:10px}
+header h1{font-size:34px;flex:1}
+.top a{color:#fff;font-size:14px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:rgba(255,255,255,.15);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font:400 26px/1.1 "DM Serif Display",Georgia,serif}
+.stat span{font-size:12px;opacity:.92;display:block;line-height:1.3}
+.meter{height:5px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:5px;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:3px}
+.meter u{position:absolute;top:-3px;bottom:-3px;left:90%;width:2px;background:#fff;opacity:.7}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav button{border:0;flex:none;color:var(--ink);background:transparent;font-weight:500;min-height:40px;padding:0 12px;font-size:15px}
+nav button[aria-pressed=true]{background:var(--panel);color:var(--berry);font-weight:700}
+#bar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);min-height:30px;padding-top:6px}
+#bar span{flex:1}
+#bar button{min-height:32px;border:0;padding:0 4px;font-size:13px;text-decoration:underline}
+
+#list{display:grid;gap:18px;padding:10px 0 calc(48px + env(safe-area-inset-bottom))}
+.post{background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--alt);scrollbar-width:none}
+.pics div{flex:0 0 100%;scroll-snap-align:center;height:min(62vh,460px);display:flex;align-items:center;justify-content:center}
+.pics img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pics em{color:var(--mute);font-size:14px}
+.dots{display:flex;justify-content:center;gap:6px;padding:8px 0 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.meta{padding:12px 16px 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.meta h2{font-size:24px;flex:1 1 auto}
+.meta small{color:var(--mute);font-size:13px}
+.cap{padding:0 16px;color:var(--mute);font-size:14px;margin:2px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--alt);color:var(--berry2)}
+.items{list-style:none;margin:10px 0 0;padding:0}
+.it{padding:14px 16px;border-top:1px solid var(--line)}
+.it h3{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.it p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.acts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:12px}
+.done{margin-top:8px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.done.ok{color:var(--ok)}.done.fx{color:var(--warn)}.done.sk{color:var(--mute)}
+.done button{min-height:36px;border:0;padding:0 6px;font-size:14px;text-decoration:underline}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:none}
+.add{padding:14px 16px;border-top:1px solid var(--line);background:var(--alt)}
+.add label{font-size:14px;font-weight:600;display:block}
+.foot{padding:14px 16px 16px;border-top:1px solid var(--line)}
+.foot p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.foot .btns{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}.foot button{white-space:nowrap}
+.foot .btns.one{grid-template-columns:1fr}
+.ltk{font-size:13px;margin-top:6px;color:var(--ok);font-weight:600}
+.ltk.bad{color:var(--warn)}
+.empty{text-align:center;color:var(--mute);padding:56px 16px}
+.empty h2{color:var(--ink);font-size:28px;margin-bottom:6px}
+
+#gate{padding:28px 0 60px}
+#gate h2{font-size:30px;margin-bottom:8px}
+#gate ol{padding-left:20px;font-size:15px}
+#gate li{margin:6px 0}
+#gate .err{color:var(--warn);font-weight:600;font-size:14px;min-height:20px;margin:8px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top"><h1>LTK review</h1><a href="../planner/">Recipe planner</a></div>
+    <div class="stats">
+      <div class="stat"><b id="sReview">–</b><span>to review</span></div>
+      <div class="stat"><b id="sAcc">–</b><span id="sAccL">AI right</span><div class="meter"><i id="sBar" style="width:0"></i><u title="90% goal"></u></div></div>
+      <div class="stat"><b id="sDraft">–</b><span>drafts in LTK</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="gate" class="wrap" hidden>
+  <h2>Connect GitHub</h2>
+  <p>Your LTK review queue is kept privately on GitHub, next to your recipes. If you already use the recipe planner in this browser, you’re set. Otherwise paste your GitHub key once on this phone.</p>
+  <ol>
+    <li>Signed in to GitHub as <b>bayleenicole</b>, open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+    <li>Token name: <b>Recipe planner</b>. Expiration: <b>1 year</b>.</li>
+    <li>Repository access: <b>Only select repositories</b> → <b>recipes</b> and <b>cooking</b>.</li>
+    <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+    <li>Tap <b>Generate token</b>, copy it, and paste it below.</li>
+  </ol>
+  <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub key">
+  <div class="err" id="tokErr"></div>
+  <button class="p" id="tokSave" style="width:100%">Connect</button>
+</section>
+
+<div id="app" hidden>
+  <nav><div class="wrap" id="tabs"></div></nav>
+  <div class="wrap"><div id="bar"><span id="note">Loading…</span><button id="refresh">Refresh</button></div></div>
+  <main class="wrap"><div id="list"></div></main>
+</div>
+
+<script>
+{
+/* ===================================================================== *
+ *  Data lives in the private repo bayleenicole/recipes:                   *
+ *    ltk/posts/<id>.json   one post or story + its items (see runbook)    *
+ *    ltk/photos/<file>     the post's photos                              *
+ *    ltk/stats.json        totals from posts already archived             *
+ *  The daily Claude run writes new posts and LTK progress; this page      *
+ *  writes Baylee's decisions. Each save re-reads the file and re-applies  *
+ *  her change if the run touched it meanwhile.                            *
+ * ===================================================================== */
+const REPO = "bayleenicole/recipes", DIR = "ltk/posts";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => typeof u === "string" && /^https:\/\//.test(u) ? u : "";
+const LS = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+            set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let token = LS.get("rb-gh-token", "");   // same key the recipe planner uses
+
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+function api(path, opt = {}, accept = "application/vnd.github+json"){
+  return fetch("https://api.github.com/repos/" + REPO + (path ? "/" + path : ""), Object.assign({cache:"no-store"}, opt, {
+    headers: Object.assign({Authorization:"Bearer " + token, Accept: accept}, opt.body ? {"Content-Type":"application/json"} : {})}));
+}
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+async function readJSON(path){
+  const r = await api("contents/" + enc(path) + "?ref=main&t=" + Date.now());
+  if (r.status === 404) return null;
+  if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), {status:r.status});
+  const j = await r.json();
+  const txt = decodeURIComponent(escape(atob(j.content.replace(/\s/g, ""))));
+  return {sha: j.sha, data: JSON.parse(txt)};
+}
+
+/* ---------- state ---------- */
+const TABS = [
+  {k:"review", t:"To review", s:["review"]},
+  {k:"linking", t:"Going into LTK", s:["ready","linking"]},
+  {k:"drafted", t:"Drafts ready", s:["drafted"]},
+  {k:"skipped", t:"Skipped", s:["skipped"]}
+];
+let tab = "review";
+const docs = {};          // id -> {path, sha, data}  (data = what's on GitHub)
+const ops = {};           // id -> [fn]  Baylee's changes not saved yet
+let stats = {approved:0, fixed:0};
+const openFix = new Set(), drafts = {};
+const photoURL = {};      // path -> object URL
+let loading = false;
+
+const view = id => { const d = docs[id]; if (!d) return null; let v = JSON.parse(JSON.stringify(d.data)); for (const f of ops[id] || []) f(v); return v; };
+const allPosts = () => Object.keys(docs).map(view).filter(Boolean);
+
+/* ---------- saving ---------- */
+const timers = {}; let saving = 0, failed = false;
+function change(id, fn){
+  (ops[id] = ops[id] || []).push(fn);
+  render();
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(() => save(id), 900);
+  setNote();
+}
+async function save(id, retry = true){
+  const d = docs[id], list = ops[id];
+  if (!list || !list.length) return;
+  const n = list.length, next = JSON.parse(JSON.stringify(d.data));
+  list.forEach(f => f(next));
+  saving++; setNote();
+  try{
+    const r = await api("contents/" + enc(d.path), {method:"PUT", body: JSON.stringify({
+      message: "LTK review: " + (next.kind || "post") + " " + id, content: b64e(JSON.stringify(next, null, 2) + "\n"), sha: d.sha, branch: "main"})});
+    if (r.status === 409 || r.status === 422){         // the daily run changed it: re-read, re-apply, try again
+      const fresh = await readJSON(d.path);
+      if (fresh) { d.sha = fresh.sha; d.data = fresh.data; }
+      if (retry) { saving--; return save(id, false); }
+      throw new Error("conflict");
+    }
+    if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), {status:r.status});
+    const j = await r.json();
+    d.sha = j.content.sha; d.data = next;
+    ops[id] = (ops[id] || []).slice(n);                 // keep anything tapped while saving
+    if (ops[id].length) { clearTimeout(timers[id]); timers[id] = setTimeout(() => save(id), 300); }
+    failed = false; saving--;
+  } catch(e){
+    saving = Math.max(0, saving - 1); failed = true;
+    if (e.status === 401) { showGate("GitHub didn’t accept the saved key. Paste a new one."); return; }
+  }
+  setNote(); render();
+}
+const unsaved = () => Object.values(ops).some(l => l && l.length);
+function setNote(){
+  const n = $("note");
+  if (saving) n.textContent = "Saving…";
+  else if (failed) n.textContent = "Couldn’t save. Check your connection; tap Refresh to try again.";
+  else if (unsaved()) n.textContent = "Saving…";
+  else if (loading) n.textContent = "Loading…";
+  else n.textContent = "All changes saved";
+}
+addEventListener("beforeunload", e => { if (unsaved()) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- loading ---------- */
+async function load(){
+  if (loading) return;
+  loading = true; setNote();
+  try{
+    for (const id in ops) if (ops[id] && ops[id].length) await save(id);
+    const r = await api("contents/" + DIR + "?ref=main&t=" + Date.now());
+    if (r.status === 401) { showGate("GitHub didn’t accept the saved key. Paste a new one."); return; }
+    if (r.status === 403 || (r.status === 404 && !(await api("")).ok)) { showGate("This GitHub key can’t open the recipes repository. It needs Contents: Read and write on recipes."); return; }
+    const list = r.status === 404 ? [] : (await r.json()).filter(f => f.type === "file" && f.name.endsWith(".json"));
+    const seen = new Set();
+    await Promise.all(list.map(async f => {
+      const id = f.name.replace(/\.json$/, ""); seen.add(id);
+      if (docs[id] && docs[id].sha === f.sha) return;
+      const got = await readJSON(f.path);
+      if (got) docs[id] = {path: f.path, sha: got.sha, data: got.data};
+    }));
+    for (const id in docs) if (!seen.has(id) && !(ops[id] && ops[id].length)) delete docs[id];
+    const st = await readJSON("ltk/stats.json").catch(() => null);
+    if (st && st.data) stats = {approved: +st.data.approved || 0, fixed: +st.data.fixed || 0};
+    failed = false;
+  } catch(e){ failed = true; }
+  loading = false; setNote(); render();
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && token && !unsaved()) load(); });
+$("refresh").onclick = () => load();
+
+/* photos come from the private repo, so they're fetched with the key */
+const photoQueue = new Set(); let photoBusy = 0;
+function wantPhoto(path){
+  if (!path || photoURL[path] !== undefined || photoQueue.has(path)) return;
+  photoQueue.add(path); pumpPhotos();
+}
+async function pumpPhotos(){
+  while (photoBusy < 3 && photoQueue.size){
+    const path = photoQueue.values().next().value; photoQueue.delete(path); photoBusy++;
+    (async () => {
+      try{
+        const r = await api("contents/" + enc(path) + "?ref=main", {}, "application/vnd.github.raw+json");
+        if (!r.ok) throw 0;
+        let b = await r.blob();
+        if (/\.svg$/i.test(path)) b = new Blob([b], {type:"image/svg+xml"});
+        photoURL[path] = URL.createObjectURL(b);
+      } catch(e){ photoURL[path] = ""; }
+      photoBusy--;
+      document.querySelectorAll('img[data-photo]').forEach(im => { if (im.dataset.photo === path && photoURL[path]) im.src = photoURL[path]; });
+      pumpPhotos();
+    })();
+  }
+}
+
+/* ---------- drawing ---------- */
+const when = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}) + ", " + d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}); };
+const kindName = k => ({story:"Story", reel:"Reel", carousel:"Carousel", post:"Post"})[k] || "Post";
+
+function stat(){
+  const ps = allPosts();
+  $("sReview").textContent = ps.filter(p => (p.status || "review") === "review").length;
+  $("sDraft").textContent = ps.filter(p => p.status === "drafted").length;
+  let ok = stats.approved, fx = stats.fixed;
+  for (const p of ps) for (const i of p.items || []) if (i.source !== "baylee") { if (i.decision === "approved") ok++; if (i.decision === "fixed") fx++; }
+  const tot = ok + fx;
+  if (tot){ const pct = Math.round(ok / tot * 100); $("sAcc").textContent = pct + "%"; $("sAccL").textContent = `AI right (${ok}/${tot})`; $("sBar").style.width = pct + "%"; }
+  else { $("sAcc").textContent = "–"; $("sAccL").textContent = "AI right"; $("sBar").style.width = "0"; }
+}
+
+function matchLine(m){
+  if (!m || !m.title) return "<p>No LTK match yet. Approve if the item is right and the next run keeps looking.</p>";
+  const u = safeUrl(m.url);
+  const bits = [m.exact ? "Exact match" : "Similar item", m.retailer, m.price].filter(Boolean).map(esc).join(" · ");
+  return `<p>${esc(m.title)}</p><p><span class="tag">${bits}</span>${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener">View</a>` : ""}</p>`;
+}
+function ltkLine(i){
+  if (!i.ltk) return "";
+  const map = {saved:["Saved to LTK folder",0], tagged:["Auto-Tag found it",0], added:["Added to the draft by hand",0], notfound:["Couldn’t find it on LTK",1], removed:["Removed from Auto-Tag results",1]};
+  const [t, bad] = map[i.ltk] || [i.ltk, 0];
+  return `<div class="ltk ${bad ? "bad" : ""}">${esc(t)}${i.ltkNote ? " · " + esc(i.ltkNote) : ""}</div>`;
+}
+function itemHTML(p, i, editable){
+  const d = i.decision || "pending", key = p.id + "|" + i.id;
+  const conf = i.source === "baylee" ? "You added" : (i.confidence ? i.confidence + " confidence" : "");
+  let h = `<h3>${esc(i.label || "Unnamed item")}</h3>${i.detail ? `<p>${esc(i.detail)}</p>` : ""}${conf ? `<p><span class="tag">${esc(conf)}</span></p>` : ""}${i.source === "baylee" ? "" : matchLine(i.match)}`;
+  const A = (a, label, cls = "") => `<button class="${cls}" data-act="${a}" data-post="${esc(p.id)}" data-item="${esc(i.id)}">${label}</button>`;
+  if (editable){
+    if (openFix.has(key)){
+      h += `<div class="row"><input id="fx-${esc(key)}" data-fix="${esc(key)}" placeholder="Brand and item, e.g. Abercrombie 90s jean" value="${esc(drafts["fx-" + key] ?? i.fix ?? "")}" aria-label="Correct brand and item" enterkeyhint="done"></div><div class="row">${A("savefix","Save","p")}${A("cancelfix","Cancel")}</div>`;
+    } else if (d === "pending"){
+      h += `<div class="acts">${A("approved","Approve","p")}${A("fix","Fix")}${A("skipped","Skip")}</div>`;
+    } else {
+      const t = {approved:["ok","✓ Approved"], fixed:["fx","Fixed: " + (i.fix || "")], skipped:["sk","Skipped"], added:["ok","✓ Added"]}[d] || ["sk", d];
+      h += `<div class="done ${t[0]}">${esc(t[1])} ${A("undo", d === "added" ? "Remove" : "Undo")}</div>`;
+    }
+  } else {
+    const t = {approved:"Approved", fixed:"Fixed: " + (i.fix || ""), skipped:"Skipped", added:"Added by you", pending:"Not reviewed"}[d] || d;
+    h += `<div class="done ${d === "skipped" ? "sk" : d === "fixed" ? "fx" : "ok"}">${esc(t)}</div>${ltkLine(i)}`;
+  }
+  return `<li class="it">${h}</li>`;
+}
+function postHTML(p){
+  const st = p.status || "review", editable = st === "review";
+  const items = p.items || [], pending = items.filter(i => (i.decision || "pending") === "pending").length;
+  const photos = (p.photos || []).filter(x => typeof x === "string");
+  photos.forEach(wantPhoto);
+  const pics = photos.length ? photos.map(x => `<div><img data-photo="${esc(x)}" ${photoURL[x] ? `src="${photoURL[x]}"` : ""} alt="${esc(kindName(p.kind))} photo"></div>`).join("") : "<div><em>No photo</em></div>";
+  const dots = photos.length > 1 ? `<div class="dots">${photos.map(() => "<i></i>").join("")}</div>` : "";
+  const link = safeUrl(p.permalink);
+  const P = (a, label, cls = "", dis = false) => `<button class="${cls}" data-act="${a}" data-post="${esc(p.id)}" ${dis ? "disabled" : ""}>${label}</button>`;
+  let foot;
+  if (editable){
+    foot = `<div class="foot"><p>${pending ? `${pending} item${pending > 1 ? "s" : ""} left to check.` : items.length ? "All checked. Send it and the next run builds the LTK draft." : "Nothing was found. Add items above, or mark it as no products."}</p><div class="btns">${P("noprod","No products")}${P("send","Send to LTK","p", pending > 0 || !items.length)}</div></div>`;
+  } else {
+    const msg = {ready:"Approved. The next run builds the LTK draft.", linking:"Being linked in LTK now.", drafted:"Draft is ready in LTK. Open the LTK app to look it over and publish.", skipped:"No products to link."}[st] || "";
+    const extra = [p.ltkFolder ? "Folder: " + p.ltkFolder + "." : "", p.ltkNote || ""].filter(Boolean).map(esc).join(" ");
+    foot = `<div class="foot"><p>${esc(msg)} ${extra}</p>${st === "ready" || st === "skipped" ? `<div class="btns one">${P("reopen","Reopen")}</div>` : ""}</div>`;
+  }
+  const add = editable ? `<div class="add"><label for="ad-${esc(p.id)}">Missed something?</label><div class="row"><input id="ad-${esc(p.id)}" data-add="${esc(p.id)}" placeholder="e.g. Abercrombie jeans" value="${esc(drafts["ad-" + p.id] ?? "")}" enterkeyhint="done">${P("add","Add","p")}</div></div>` : "";
+  return `<article class="post">
+    <div class="pics">${pics}</div>${dots}
+    <div class="meta"><h2>${esc(kindName(p.kind))}</h2><small>${esc(when(p.postedAt))}${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">Instagram</a>` : ""}${p.sample ? " · Sample for testing" : ""}</small></div>
+    ${p.caption ? `<p class="cap">${esc(p.caption.length > 180 ? p.caption.slice(0, 180) + "…" : p.caption)}</p>` : ""}
+    <ul class="items">${items.map(i => itemHTML(p, i, editable)).join("")}</ul>
+    ${add}${foot}</article>`;
+}
+
+let deferred = false;
+function render(){
+  const a = document.activeElement;
+  if (a && a.tagName === "INPUT" && $("list").contains(a)) { deferred = true; stat(); return; }
+  deferred = false;
+  const ps = allPosts();
+  $("tabs").innerHTML = TABS.map(t => `<button data-tab="${t.k}" aria-pressed="${t.k === tab}">${t.t} (${ps.filter(p => t.s.includes(p.status || "review")).length})</button>`).join("");
+  stat();
+  const t = TABS.find(x => x.k === tab);
+  const show = ps.filter(p => t.s.includes(p.status || "review")).sort((a, b) => String(b.postedAt).localeCompare(String(a.postedAt)));
+  $("list").innerHTML = show.length ? show.map(postHTML).join("") :
+    `<div class="empty"><h2>${loading ? "Loading…" : tab === "review" ? "All caught up" : "Nothing here yet"}</h2><p>${tab === "review" && !loading ? "New posts and stories show up here after each daily run." : ""}</p></div>`;
+}
+document.addEventListener("focusout", () => setTimeout(() => { if (deferred) render(); }, 0));
+
+/* ---------- taps ---------- */
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; render(); scrollTo({top:0}); } });
+$("list").addEventListener("input", e => { if (e.target.id) drafts[e.target.id] = e.target.value; });
+$("list").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const t = e.target;
+  if (t.dataset.fix) { e.preventDefault(); const [post, item] = t.dataset.fix.split("|"); act("savefix", {post, item}); }
+  if (t.dataset.add) { e.preventDefault(); act("add", {post: t.dataset.add}); }
+});
+$("list").addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) act(b.dataset.act, b.dataset); });
+
+const onItem = (pid, iid, fn) => change(pid, p => { const it = (p.items || []).find(x => x.id === iid); if (it) fn(it, p); });
+function act(a, d){
+  const now = new Date().toISOString(), key = d.post + "|" + d.item;
+  if (a === "approved" || a === "skipped") return onItem(d.post, d.item, it => { it.decision = a; it.decidedAt = now; });
+  if (a === "fix"){ openFix.add(key); render(); const f = $("fx-" + key); if (f) f.focus(); return; }
+  if (a === "cancelfix"){ openFix.delete(key); delete drafts["fx-" + key]; document.activeElement?.blur(); render(); return; }
+  if (a === "savefix"){
+    const f = $("fx-" + key), v = (f?.value || "").trim();
+    if (!v) { f?.focus(); return; }
+    openFix.delete(key); delete drafts["fx-" + key]; f.blur();
+    return onItem(d.post, d.item, it => { it.decision = "fixed"; it.fix = v; it.decidedAt = now; });
+  }
+  if (a === "undo") return change(d.post, p => {
+    const k = (p.items || []).findIndex(x => x.id === d.item); if (k < 0) return;
+    if (p.items[k].source === "baylee") p.items.splice(k, 1);
+    else { p.items[k].decision = "pending"; delete p.items[k].fix; delete p.items[k].decidedAt; }
+  });
+  if (a === "add"){
+    const inp = $("ad-" + d.post), v = (inp?.value || "").trim();
+    if (!v) { inp?.focus(); return; }
+    delete drafts["ad-" + d.post]; inp.value = ""; inp.blur();
+    const nid = "b" + Date.now().toString(36);
+    return change(d.post, p => { (p.items = p.items || []).push({id: nid, source: "baylee", label: v, decision: "added", decidedAt: now}); });
+  }
+  if (a === "send") return change(d.post, p => { if ((p.status || "review") === "review") { p.status = "ready"; p.reviewedAt = now; } });
+  if (a === "noprod") return change(d.post, p => { if ((p.status || "review") === "review") { p.status = "skipped"; p.reviewedAt = now; } });
+  if (a === "reopen") return change(d.post, p => { if (p.status === "ready" || p.status === "skipped") p.status = "review"; });
+}
+
+/* ---------- key ---------- */
+function showGate(msg){ $("app").hidden = true; $("gate").hidden = false; $("tokErr").textContent = msg || ""; }
+async function connect(){
+  const v = $("tok").value.trim();
+  if (!v) { $("tok").focus(); return; }
+  const old = token; token = v;
+  $("tokSave").disabled = true; $("tokErr").textContent = "";
+  try{
+    const r = await api("");
+    if (!r.ok) throw r.status;
+    LS.set("rb-gh-token", token); $("tok").value = "";
+    $("gate").hidden = true; $("app").hidden = false; load();
+  } catch(e){
+    token = old;
+    $("tokErr").textContent = e === 401 ? "GitHub didn’t accept that key. Check you copied all of it." : "That key can’t open the recipes repository. Give it Contents: Read and write on recipes.";
+  }
+  $("tokSave").disabled = false;
+}
+$("tokSave").onclick = connect;
+$("tok").addEventListener("keydown", e => { if (e.key === "Enter") connect(); });
+
+if (token) { $("app").hidden = false; render(); load(); } else showGate();
+}
+</script>
+</body>
+</html>
